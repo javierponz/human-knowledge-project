@@ -160,6 +160,7 @@ const famColor = Object.fromEntries(FAMILIES.map((f) => [f.id, f.color]));
   .panel :global(ul.shared li) { padding: 0.15rem 0; }
   .panel :global(button.link) { font: inherit; background: none; border: 0; padding: 0; color: var(--blue); text-decoration: underline; cursor: pointer; }
   .hint { font-size: 0.85rem; }
+  .chips[hidden] { display: none; }
   .chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 1rem; border-top: 1px solid var(--rule); padding-top: 1rem; }
   .chips :global(button) { font-family: var(--sans); font-size: 0.82rem; padding: 0.35rem 0.7rem; border: 1px solid var(--rule-strong); background: var(--ivory); border-radius: 999px; cursor: pointer; color: var(--ink); }
   .chips :global(button[aria-pressed='true']) { background: var(--burgundy); color: var(--paper); border-color: var(--burgundy); }
