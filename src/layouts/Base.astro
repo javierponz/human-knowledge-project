@@ -1,0 +1,95 @@
+---
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/source-serif-4';
+import '@fontsource-variable/source-serif-4/wght-italic.css';
+import '@fontsource-variable/public-sans';
+import '@fontsource/ibm-plex-mono/400.css';
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import { SECTIONS, PRIMARY, next } from '../data/nav.mjs';
+
+const { title, description, type = 'article', showNext = true } = Astro.props;
+if (!title || !description) throw new Error('Base: every page needs a title and a description');
+const path = Astro.url.pathname;
+const site = 'The Human Knowledge Project';
+const fullTitle = path === '/' ? `${site} · Trivium. Quadrivium. Beyond.` : `${title} · ${site}`;
+const canonical = new URL(path, Astro.site).href;
+const og = new URL('/og.png', Astro.site).href;
+const current = (href) => (path === href || (href !== '/' && path.startsWith(href)) ? 'page' : undefined);
+const following = showNext ? next(SECTIONS.find((s) => path.startsWith(s.href))?.href) : null;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#f4eee1" />
+    <meta property="og:site_name" content={site} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={path === '/' ? site : title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Human Knowledge Project: Trivium. Quadrivium. Beyond." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/" aria-label="The Human Knowledge Project, home"><Logo /><span>The Human Knowledge Project</span></a>
+        <nav class="nav" aria-label="Main">
+          <div class="primary">
+            {PRIMARY.map((href) => <a href={href} aria-current={current(href)}>{SECTIONS.find((s) => s.href === href).short}</a>)}
+          </div>
+          <details class="menu">
+            <summary>Contents</summary>
+            <ol>
+              {SECTIONS.map((s) => <li><a href={s.href} aria-current={current(s.href)}>{s.label}</a></li>)}
+            </ol>
+          </details>
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <slot />
+      {following && (
+        <nav class="wrap" aria-label="Next section" style="margin-top:5rem">
+          <a class="card" href={following.href} style="border:1px solid var(--rule);max-width:32rem;margin-left:auto">
+            <span class="meta">Next section</span>
+            <h3>{following.label} →</h3>
+            <p>{following.blurb}</p>
+          </a>
+        </nav>
+      )}
+    </main>
+    <footer class="site-footer">
+      <div class="wrap grid">
+        <div>
+          <p class="motto">Trivium. Quadrivium. Beyond.</p>
+          <p>An open, research-backed framework for human knowledge and development in the age of artificial intelligence. A working draft: version 0.1, November 2026.</p>
+          <p class="meta">Text CC BY 4.0 · Code MIT · <a href="https://github.com/ponzgpt/human-knowledge-project">Source</a></p>
+        </div>
+        <nav aria-label="All sections">
+          <ol>
+            {SECTIONS.map((s) => <li><a href={s.href}>{s.label}</a></li>)}
+          </ol>
+        </nav>
+      </div>
+    </footer>
+    <script>
+      // Close the contents menu on Escape or outside click (it works without JS as a plain disclosure).
+      const menu = document.querySelector('.menu');
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu?.open) { menu.open = false; menu.querySelector('summary').focus(); } });
+      document.addEventListener('click', (e) => { if (menu?.open && !menu.contains(e.target)) menu.open = false; });
+    </script>
+  </body>
+</html>

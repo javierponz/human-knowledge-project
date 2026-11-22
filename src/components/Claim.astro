@@ -1,0 +1,10 @@
+---
+// Research governance: every substantive passage is tagged with one of four claim categories.
+import { KINDS } from '../data/claims.mjs';
+const { kind } = Astro.props;
+if (!KINDS[kind]) throw new Error(`Claim: unknown kind "${kind}"`);
+---
+<div class={`claim claim-${kind}`}>
+  <span class="claim-tag">{KINDS[kind]}</span>
+  <slot />
+</div>

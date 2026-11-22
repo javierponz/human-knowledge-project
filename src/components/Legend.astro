@@ -1,0 +1,6 @@
+---
+import { KINDS } from '../data/claims.mjs';
+---
+<ul class="legend" aria-label="Claim categories used on this page">
+  {Object.entries(KINDS).map(([k, label]) => <li class={`claim-${k}`}>{label}</li>)}
+</ul>

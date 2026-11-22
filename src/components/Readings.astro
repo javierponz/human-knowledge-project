@@ -1,0 +1,19 @@
+---
+import { byId, SOURCES } from '../data/sources.mjs';
+const { ids, heading = 'Key readings' } = Astro.props;
+---
+<section class="aside note-box" aria-labelledby="readings-h">
+  <h2 id="readings-h">{heading}</h2>
+  <ol style="padding-left:1.2rem;margin:0">
+    {ids.map((id) => {
+      const s = byId[id];
+      if (!s) throw new Error(`Readings: unknown source ${id}`);
+      return (
+        <li style="margin-bottom:0.6rem">
+          <a href={`/bibliography/#${id}`}>{s.title}</a> <span class="meta">[{SOURCES.indexOf(s) + 1}]</span><br />
+          <span style="color:var(--muted)">{s.authors}, {s.date}</span>
+        </li>
+      );
+    })}
+  </ol>
+</section>

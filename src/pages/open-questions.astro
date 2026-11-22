@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Cite from '../components/Cite.astro';
+const slug = (t) => t.toLowerCase().replace(/\W+/g, '-');
+const groups = [
+  {
+    title: 'The architecture',
+    items: [
+      ['Does contemplative practice deserve its own domain?', 'It is now held by ETHOS and a cross-domain field. Traditions that treat contemplation as a form of knowledge in its own right (Buddhist, Christian, Sufi, Daoist) may argue it is not reducible to ethics.'],
+      ['Is the ring order the best one?', 'Kinship is asserted from shared disciplines, not measured. A citation-network or curriculum-overlap study could test which domains are in fact closest.'],
+      ['Are capabilities really transversal?', 'Transfer of general skills such as critical thinking across domains is contested in learning science. The framework assumes capabilities are cultivated through domains, not in isolation; that assumption needs evidence.'],
+      ['How should the framework be sequenced?', 'The medieval curriculum had an order of dependence (language before mathematics before philosophy). This framework does not yet say what comes first for a child, an adult in transition or an elder.'],
+    ],
+  },
+  {
+    title: 'Evidence and measurement',
+    items: [
+      ['Can wisdom be taught, and measured?', 'Wisdom psychology offers constructs but little evidence that schooling reliably increases wisdom.', 'grossmann-wisdom'],
+      ['What does AI do to human skill over time?', 'Short-term productivity results are mixed, and long-term effects on skill retention under heavy AI use are largely unmeasured.', 'metr-2025-rct'],
+      ['How will capability trends continue?', 'METR reports its measures are becoming harder to interpret as tasks saturate. The framework should be reviewed as new evidence arrives.', 'metr-2026-q4'],
+    ],
+  },
+  {
+    title: 'Society and economics',
+    items: [
+      ['Who pays for post-labor education?', 'A curriculum aimed at flourishing presupposes income, time and institutions that do not yet exist for most people.'],
+      ['What replaces the job as a source of recognition?', 'Contribution, status and belonging are now largely organised by employment. Alternatives are proposed but untested at scale.', 'jahoda-marienthal'],
+      ['Whose framework is this?', 'A framework written in English, starting from European history, risks presenting one tradition as universal. It needs authors and reviewers from other traditions.'],
+    ],
+  },
+  {
+    title: 'The project itself',
+    items: [
+      ['Is the name available?', 'No organisation by the exact name appeared in a web search (22 November 2026), but humanknowledgeproject.org (registered 2021) and humanknowledgeproject.com (registered 1999) are held by others. Trademark searches have not been done. The name stays provisional.'],
+      ['Spanish edition', 'The name was chosen to work in English and Spanish ("El Proyecto del Conocimiento Humano"); the site is English-only in this release.'],
+      ['Sources the brief named', 'The brief listed a Shapiro essay at the slug "techno-feudalism-and-the-neo-bourgeoises"; the page at that address is titled "These Two Things Will DESTROY CAPITALISM" and does not use the term "neo-bourgeoisie". We cite it under its published title.'],
+    ],
+  },
+];
+---
+<Base title="Open Questions" description="What The Human Knowledge Project has not settled: the shape of the taxonomy, whether wisdom can be taught, who pays for post-labor education, and the status of the project's name.">
+  <PageHead kicker="Section 11 · Open Questions" title="What we have not settled" lede="A framework that claims to be finished has stopped thinking. These are the questions this version leaves open, and the places where we most want to be argued with." />
+  <div class="wrap">
+    {groups.map((g) => (
+      <section aria-labelledby={slug(g.title)} style="margin-bottom:3rem">
+        <h2 id={slug(g.title)}>{g.title}</h2>
+        <ol class="oq">
+          {g.items.map(([q, a, cite]) => (
+            <li><h3>{q}</h3><p>{a} {cite && <Cite id={cite} />}</p></li>
+          ))}
+        </ol>
+      </section>
+    ))}
+    <div class="aside note-box prose">
+      <h2>Contribute</h2>
+      <p>This is version 0.1 of a public draft. Corrections, sources and counter-arguments are welcome as issues on <a href="https://github.com/ponzgpt/human-knowledge-project/issues">the project repository</a>.</p>
+    </div>
+  </div>
+</Base>
+<style>
+  .oq { list-style: none; padding: 0; margin: 0; display: grid; gap: 1px; background: var(--rule); border: 1px solid var(--rule); grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
+  .oq li { background: var(--paper); padding: 1.4rem; }
+  .oq h3 { margin: 0 0 0.5rem; font-size: 1.2rem; }
+  .oq p { margin: 0; color: var(--ink-soft); font-size: 0.98rem; }
+</style>

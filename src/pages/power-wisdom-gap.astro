@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Claim from '../components/Claim.astro';
+import Cite from '../components/Cite.astro';
+import Legend from '../components/Legend.astro';
+const pairs = [
+  ['Intelligence', 'Wisdom', 'Solving problems efficiently', 'Knowing which problems are worth solving, and for whom'],
+  ['Knowledge', 'Understanding', 'Holding true information', 'Grasping how it fits together and why it matters'],
+  ['Capability', 'Judgment', 'Being able to do something', 'Knowing whether, when and how to do it'],
+  ['Power', 'Responsibility', 'The capacity to change the world', 'Answering for the change'],
+  ['Automation', 'Autonomy', 'Machines acting without us', 'People governing themselves'],
+  ['Abundance', 'Equitable access', 'Producing more', 'Everyone being able to reach it'],
+];
+---
+<Base title="The Power–Wisdom Gap" description="The growth of technological power must be matched by the growth of human wisdom and institutional capacity. The concept, its sources, and an independent assessment of the 2026 paper that names it.">
+  <PageHead kicker="Section 07 · The Power–Wisdom Gap" title="Power grows faster than wisdom" lede="The central principle of this project: the growth of technological power must be accompanied by the development of human wisdom and institutional capacity." />
+  <div class="wrap">
+    <div class="prose">
+      <Legend />
+      <h2>The principle</h2>
+      <Claim kind="proposition">
+        <p>A society can become more powerful without becoming wiser. Knowledge accumulates and can be stored in libraries and machines; wisdom has to be formed again in each person and each generation. When the rate at which power grows outstrips the rate at which wisdom is formed, the gap between what we can do and what we know how to do well widens. AI widens it from both sides: it multiplies power and tempts us to outsource the very judgment that wisdom requires.</p>
+      </Claim>
+    </div>
+
+    <div class="table-wrap pairs">
+      <table>
+        <caption class="sr-only">Six distinctions behind the power–wisdom gap</caption>
+        <thead><tr><th scope="col">Power side</th><th scope="col">Wisdom side</th><th scope="col">The first is…</th><th scope="col">The second is…</th></tr></thead>
+        <tbody>{pairs.map(([a, b, x, y]) => <tr><td><strong>{a}</strong></td><td><strong>{b}</strong></td><td>{x}</td><td>{y}</td></tr>)}</tbody>
+      </table>
+    </div>
+
+    <div class="prose">
+      <h2>The source paper</h2>
+      <Claim kind="evidence">
+        <p>The term comes into this project from Maska, Kalamaras and Tsekeris, <em>"The Power–Wisdom Gap: Reframing Higher Education for Human Flourishing in the Age of Artificial Intelligence"</em>, published in <em>Sustainability</em> in July 2026 <Cite id="maska-power-wisdom" />. According to its abstract, the paper:</p>
+        <ul>
+          <li>argues that universities remain governed by a "scarcity model" of knowledge transmission, durable credentials and economic productivity, misaligned with a world of AI, ecological destabilisation, labour-market change and declining institutional trust;</li>
+          <li>claims the central challenge is shifting from <em>knowledge scarcity</em> to <em>power abundance</em>, so the deeper deficit is one of formation, not knowledge production;</li>
+          <li>proposes <em>flourishing stewardship</em> as a first principle for higher education, and a Flourishing Stewardship Transformation Model linking transition conditions, the scarcity-model misalignment, the power–wisdom gap, six formation capacities and five institutional levers;</li>
+          <li>uses a conceptual design with an embedded systematised scoping review and thematic synthesis, and offers design questions, indicators and propositions for future empirical testing.</li>
+        </ul>
+      </Claim>
+      <Claim kind="proposition">
+        <h3>Our assessment</h3>
+        <p><strong>What we take.</strong> The reframing from knowledge scarcity to power abundance is clarifying and fits our analysis of AI. So does the claim that the deficit is formation, which connects to the older traditions of paideia and Bildung.</p>
+        <p><strong>Limitations.</strong> (1) The paper is conceptual: it proposes a model and testable propositions but provides no evidence that the model, if adopted, improves outcomes. (2) It addresses higher education, while the gap is formed much earlier and across a whole life. (3) "Wisdom" is hard to measure; the psychology of wisdom offers candidate constructs, such as Sternberg's balance theory <Cite id="sternberg-wisdom" /> and the perspectival-metacognition consensus of Grossmann and colleagues <Cite id="grossmann-wisdom" />, but evidence that schooling reliably increases wisdom is thin. (4) The framing risks treating power as a single quantity; in practice power is distributed, owned and contested, which is a question for <a href="/post-labor/">economics and governance</a> as much as for education. Note: the publisher's full text was not machine-readable from our environment; this summary relies on the published abstract and metadata.</p>
+      </Claim>
+
+      <h2>What closing the gap requires</h2>
+      <Claim kind="proposition">
+        <p>Three levels, each necessary and none sufficient:</p>
+        <ol>
+          <li><strong>Persons.</strong> Cultivating the <a href="/capabilities/">capabilities</a> of judgment, epistemic humility and ethical reasoning, and the virtues Aristotle called practical wisdom <Cite id="aristotle-ethics" />.</li>
+          <li><strong>Practices.</strong> Keeping humans skilled enough to oversee automated systems, against the ironies of automation <Cite id="bainbridge-ironies" />.</li>
+          <li><strong>Institutions.</strong> Building the institutional capacity to direct technology towards shared benefit. Acemoglu and Johnson argue that, historically, gains from technology were broadly shared only when institutions and countervailing power made them so <Cite id="acemoglu-johnson-power" />.</li>
+        </ol>
+      </Claim>
+    </div>
+  </div>
+</Base>
+<style>
+  .pairs { margin: 2rem 0 1rem; }
+  .pairs td { font-size: 0.95rem; }
+</style>

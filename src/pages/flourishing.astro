@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Claim from '../components/Claim.astro';
+import Cite from '../components/Cite.astro';
+import Legend from '../components/Legend.astro';
+const shift = [
+  ['Employability', 'Intellectual autonomy'],
+  ['Professional specialisation', 'Human flourishing'],
+  ['Productivity', 'Creative expression'],
+  ['Credentials', 'Independent judgment'],
+  ['Economic competitiveness', 'Scientific curiosity'],
+  ['', 'Ethical responsibility'],
+  ['', 'Physical and intellectual cultivation'],
+  ['', 'Cultural participation'],
+  ['', 'Stewardship of technological power'],
+  ['', 'Lifelong discovery'],
+];
+---
+<Base title="Human Flourishing" description="Education beyond employment: the two horizons of transition education and post-labor education, grounded in eudaimonia, self-determination and the science of flourishing.">
+  <PageHead kicker="Section 09 · Human Flourishing" title="Education beyond employment" lede="What is education for, if not for a job? The oldest answer is also the newest: for a good human life, lived well with others." />
+  <div class="wrap">
+    <div class="prose">
+      <Legend />
+      <h2>Eudaimonia and its modern measures</h2>
+      <Claim kind="history">
+        <p>Aristotle called the highest human good <em>eudaimonia</em>, usually translated as flourishing: activity in accordance with virtue over a complete life <Cite id="aristotle-ethics" />. Confucian, Buddhist and many other traditions offer their own accounts of the good life and of the practices that cultivate it <Cite id="sep-confucius" />.</p>
+      </Claim>
+      <Claim kind="evidence">
+        <p>Contemporary research gives these ideas measurable form. VanderWeele proposes five domains of flourishing (happiness and life satisfaction, health, meaning and purpose, character and virtue, and close relationships) plus financial and material stability <Cite id="vanderweele-flourishing" />. Self-determination theory finds that autonomy, competence and relatedness are basic psychological needs <Cite id="ryan-deci-sdt" />. Work currently supplies much of all three for many people, which is why its loss can hurt even when income is replaced <Cite id="jahoda-marienthal" />.</p>
+      </Claim>
+    </div>
+
+    <h2>From instrumental to formative aims</h2>
+    <div class="table-wrap shift">
+      <table>
+        <caption class="sr-only">Traditional incentives of education and the objectives this framework proposes</caption>
+        <thead><tr><th scope="col">Traditional incentives</th><th scope="col">Proposed objectives</th></tr></thead>
+        <tbody>{shift.map(([a, b]) => <tr><td>{a}</td><td><strong>{b}</strong></td></tr>)}</tbody>
+      </table>
+    </div>
+    <p class="prose meta" style="margin-top:0.75rem">The proposed objectives do not abolish the traditional ones; they put them back in proportion.</p>
+
+    <h2>Two educational horizons</h2>
+    <div class="horizons">
+      <section aria-labelledby="h-transition">
+        <p class="meta">Horizon A · now</p>
+        <h3 id="h-transition">Transition education</h3>
+        <p>How people preserve <strong>agency, identity, economic adaptability and intellectual independence</strong> during technological disruption.</p>
+        <ul>
+          <li>AI fluency and the habit of verification</li>
+          <li>Skills that complement rather than compete with automation</li>
+          <li>Financial and civic literacy: ownership, rights, institutions</li>
+          <li>Identity beyond a single job title</li>
+          <li>Support for people displaced before institutions adapt</li>
+        </ul>
+      </section>
+      <section aria-labelledby="h-postlabor">
+        <p class="meta">Horizon B · scenario</p>
+        <h3 id="h-postlabor">Post-labor education</h3>
+        <p>How people cultivate <strong>meaningful lives</strong> when economic necessity no longer determines their activities.</p>
+        <ul>
+          <li>Arts, crafts, sport and inquiry pursued for their own sake</li>
+          <li>Care, community and civic participation as central activities</li>
+          <li>Contemplative and philosophical practice</li>
+          <li>Stewardship of technology, institutions and the planet</li>
+          <li>Learning across the whole life, not front-loaded in youth</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="prose">
+      <Claim kind="proposition">
+        <p>We do not assume that all work disappears, nor that the transition will be equitable. Horizon A matters in every scenario; Horizon B is the reason to get A right. Both draw on the same <a href="/domains/">ten domains</a> and <a href="/capabilities/">ten capabilities</a>. What changes is the purpose: from preparing a worker to forming a person.</p>
+      </Claim>
+      <Claim kind="proposition">
+        <h2 style="margin-top:0.5rem">Leisure is not idleness</h2>
+        <p>Pieper's argument that leisure is the basis of culture <Cite id="pieper-leisure" />, Arendt's distinction between labour, work and action <Cite id="arendt-condition" />, and Dewey's insistence on learning through shared activity <Cite id="dewey-democracy" /> all point the same way. Freed time can be filled with consumption or with cultivation. Which one prevails is partly a question of education, and partly of how a society organises recognition, community and contribution once jobs no longer do it alone. Illich's warning applies too: schooling is not the same as learning, and a post-labor education need not look like more school <Cite id="illich-deschooling" />.</p>
+      </Claim>
+      <Claim kind="proposition">
+        <h2 style="margin-top:0.5rem">Embodiment</h2>
+        <p>Flourishing is not only intellectual. The embodied-cognition tradition holds that thinking is rooted in a body acting in a world <Cite id="varela-embodied" />; skilled practice holds knowledge that cannot be fully spoken <Cite id="polanyi-tacit" />; craftsmanship joins hand and head <Cite id="sennett-craftsman" />. That is why <a href="/domains/praxis/">PRAXIS</a> stands as a domain equal to the others, and why physical and emotional development is among the capabilities.</p>
+      </Claim>
+    </div>
+  </div>
+</Base>
+<style>
+  .shift { max-width: 40rem; }
+  .horizons { display: grid; gap: 1px; background: var(--rule); border: 1px solid var(--rule); grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); margin: 1rem 0 3rem; }
+  .horizons section { background: var(--paper); padding: 1.75rem; }
+  .horizons section:last-child { border-top: 3px dashed var(--ink-soft); }
+  .horizons section:first-child { border-top: 3px solid var(--burgundy); }
+  .horizons h3 { margin-top: 0.3rem; }
+  .horizons ul { padding-left: 1.2rem; margin: 0; }
+</style>

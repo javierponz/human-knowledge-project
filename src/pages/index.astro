@@ -1,0 +1,114 @@
+---
+import Base from '../layouts/Base.astro';
+import Constellation from '../components/Constellation.astro';
+import Emblem from '../components/Emblem.astro';
+import Logo from '../components/Logo.astro';
+import Legend from '../components/Legend.astro';
+import { DOMAINS, FAMILIES, CAPABILITIES } from '../data/framework.mjs';
+import { SECTIONS } from '../data/nav.mjs';
+const famColor = Object.fromEntries(FAMILIES.map((f) => [f.id, f.color]));
+---
+<Base title="The Human Knowledge Project" description="An interdisciplinary framework for understanding, creating and developing human capabilities in the age of artificial intelligence. Trivium. Quadrivium. Beyond." type="website" showNext={false}>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">The Human Knowledge Project · Trivium. Quadrivium. Beyond.</p>
+        <h1>A New Architecture of Human Knowledge for a Changing Civilisation.</h1>
+        <p class="lede">An interdisciplinary framework for understanding, creating and developing human capabilities in the age of artificial intelligence.</p>
+        <p class="ctas">
+          <a class="btn btn-primary" href="/framework/">Explore the Framework</a>
+          <a class="btn btn-ghost" href="/manifesto/">Read the Manifesto</a>
+        </p>
+      </div>
+      <div class="hero-mark" aria-hidden="true"><Logo size={360} /></div>
+    </div>
+  </section>
+
+  <section class="wrap intro">
+    <div class="prose">
+      <p class="dropcap">For a thousand years, Europe's schools organised learning around seven liberal arts: the <em>Trivium</em> of grammar, rhetoric and logic, and the <em>Quadrivium</em> of arithmetic, geometry, music and astronomy. They were meant to form free minds, not to train for a trade. Other civilisations built their own curricula with the same ambition.</p>
+      <p>Today artificial intelligence is beginning to do much of the cognitive work that education has prepared people to sell. If the economic case for learning weakens, the older question returns with new force: <strong>what should human beings learn, understand, create and cultivate when their labour is no longer the main reason to learn?</strong></p>
+      <p>This project proposes an answer in the form of an architecture: ten domains of knowledge, ten transversal capabilities, and the principle that technological power must be matched by human wisdom. It is a working draft, open to revision, and it separates what is historical fact, what is evidence, what is argument and what is scenario.</p>
+    </div>
+    <Legend />
+  </section>
+
+  <section class="wrap" aria-labelledby="map-h">
+    <p class="kicker">Plate I</p>
+    <h2 id="map-h" style="margin-top:0">The knowledge architecture</h2>
+    <p class="lede" style="margin-bottom:2rem">Ten domains in four families, joined by the disciplines they share and traced back to the arts they inherit.</p>
+    <Constellation id="home-map" />
+  </section>
+
+  <section class="wrap" aria-labelledby="domains-h">
+    <h2 id="domains-h">The ten domains</h2>
+    <div class="grid-cards">
+      {DOMAINS.map((d) => (
+        <a class="card" href={`/domains/${d.id}/`} style={`--fam:${famColor[d.family]}`}>
+          <Emblem id={d.id} class="emblem" />
+          <span class="meta">Domain {d.numeral}</span>
+          <h3>{d.name}</h3>
+          <p><strong>{d.title}</strong></p>
+          <p>{d.question}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap two" aria-labelledby="cap-h">
+    <div>
+      <h2 id="cap-h">Ten capabilities, one literacy</h2>
+      <p>Knowledge domains say what there is to understand. Capabilities say what a person becomes able to do. Each is cultivated across all domains, and AI fluency runs through every one of them.</p>
+      <p><a href="/capabilities/">Read the capabilities framework →</a></p>
+    </div>
+    <ol class="cap-list">
+      {CAPABILITIES.map((c) => <li><a href={`/capabilities/#${c.id}`}>{c.name}</a></li>)}
+    </ol>
+  </section>
+
+  <section class="wrap" aria-labelledby="principle-h">
+    <blockquote class="principle">
+      <p class="kicker" id="principle-h">The central principle</p>
+      <p>The growth of technological power must be accompanied by the development of human wisdom and institutional capacity.</p>
+      <footer><a href="/power-wisdom-gap/">The Power–Wisdom Gap →</a></footer>
+    </blockquote>
+  </section>
+
+  <section class="wrap" aria-labelledby="sections-h">
+    <h2 id="sections-h">Read the project</h2>
+    <ol class="toc">
+      {SECTIONS.map((s) => (
+        <li><a href={s.href}><span class="t">{s.label}</span><span class="b">{s.blurb}</span></a></li>
+      ))}
+    </ol>
+  </section>
+</Base>
+
+<style>
+  .hero { border-bottom: 1px solid var(--rule); background: linear-gradient(180deg, var(--paper), var(--ivory)); overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; align-items: center; padding-top: clamp(3rem, 9vw, 7rem); padding-bottom: clamp(3rem, 8vw, 6rem); }
+  @media (min-width: 60rem) { .hero-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
+  .hero h1 { font-size: clamp(2.5rem, 6vw, 5rem); max-width: 16ch; }
+  .hero-mark { justify-self: center; opacity: 0.95; }
+  .hero-mark :global(svg) { width: min(100%, 22rem); height: auto; }
+  @media (max-width: 59.99rem) { .hero-mark { display: none; } }
+  .ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  .intro { padding-top: 4rem; padding-bottom: 2rem; }
+  .dropcap::first-letter { font-family: var(--serif-display); float: left; font-size: 4.2em; line-height: 0.85; padding: 0.06em 0.12em 0 0; color: var(--burgundy); }
+  .two { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 56rem) { .two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; } }
+  .cap-list { columns: 2 12rem; column-gap: 2rem; padding-left: 1.6rem; font-family: var(--sans); margin: 0; }
+  .cap-list li { margin-bottom: 0.4rem; break-inside: avoid; }
+  .principle { margin: 5rem 0 0; padding: clamp(2rem, 5vw, 4rem); background: var(--ink); color: var(--paper); border-left: 4px solid var(--gold); }
+  .principle .kicker { color: var(--gold); }
+  .principle p:not(.kicker) { font-family: var(--serif-display); font-size: clamp(1.5rem, 3vw, 2.4rem); line-height: 1.25; max-width: 30ch; margin: 0 0 1.5rem; }
+  .principle a { color: var(--paper); font-family: var(--sans); }
+  .toc { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule); counter-reset: t; }
+  .toc li { counter-increment: t; border-bottom: 1px solid var(--rule); }
+  .toc a { display: grid; grid-template-columns: 3rem minmax(0, 1fr); grid-template-areas: 'n t' 'n b'; padding: 1rem 0; text-decoration: none; color: var(--ink); }
+  @media (min-width: 48rem) { .toc a { grid-template-columns: 3rem minmax(0, 18rem) minmax(0, 1fr); grid-template-areas: 'n t b'; align-items: baseline; } }
+  .toc a::before { content: counter(t, decimal-leading-zero); grid-area: n; font-family: var(--mono); font-size: 0.8rem; color: var(--gold-ink); }
+  .toc .t { grid-area: t; font-family: var(--serif-display); font-size: 1.25rem; }
+  .toc .b { grid-area: b; color: var(--muted); font-family: var(--sans); font-size: 0.92rem; }
+  .toc a:hover .t { color: var(--burgundy); }
+</style>

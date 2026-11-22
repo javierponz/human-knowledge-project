@@ -1,0 +1,14 @@
+---
+import Emblem from './Emblem.astro';
+import Logo from './Logo.astro';
+const { kicker, title, lede, emblem } = Astro.props;
+---
+<header class="page-head">
+  <div class="wrap">
+    <span class="kicker">{kicker}</span>
+    <h1>{title}</h1>
+    {lede && <p class="lede">{lede}</p>}
+    <slot />
+  </div>
+  {emblem ? <Emblem id={emblem} class="ornament" /> : <div class="ornament" aria-hidden="true"><Logo size={180} /></div>}
+</header>

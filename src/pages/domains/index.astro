@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Emblem from '../../components/Emblem.astro';
+import { DOMAINS, FAMILIES } from '../../data/framework.mjs';
+---
+<Base title="The Ten Domains" description="The ten domains of human knowledge and capability, from LOGOS (language and meaning) to EPISTEME (knowledge and inquiry), each defined by a fundamental question.">
+  <PageHead kicker="Section 05 · The Ten Domains" title="Ten fundamental questions" lede="Each domain is defined by a question humans have always asked. Together they cover language, reason, number, matter, life, action, art, society, value and knowledge." />
+  <div class="wrap">
+    {FAMILIES.map((f) => (
+      <section aria-labelledby={`fam-${f.id}`} style="margin-bottom:3.5rem">
+        <h2 id={`fam-${f.id}`} style={`color:${f.color};margin-top:1rem`}>{f.name}</h2>
+        <p class="meta" style="margin-top:-0.5rem;margin-bottom:1.25rem">{f.heritage}</p>
+        <div class="grid-cards">
+          {DOMAINS.filter((d) => d.family === f.id).map((d) => (
+            <a class="card" href={`/domains/${d.id}/`} style={`--fam:${f.color}`}>
+              <Emblem id={d.id} class="emblem" />
+              <span class="meta">Domain {d.numeral}</span>
+              <h3>{d.name}</h3>
+              <p><strong>{d.title}</strong></p>
+              <p>{d.question}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</Base>

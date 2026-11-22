@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { SOURCES, TYPES } from '../data/sources.mjs';
+---
+<Base title="Bibliography" description="Every source cited by The Human Knowledge Project, with author, title, publication, date, source type, link, relevant findings and limitations.">
+  <PageHead kicker="Research · Bibliography" title="Bibliography" lede={`${SOURCES.length} sources. Each entry gives what we use it for and where it falls short. Numbers match the citations on every page.`} />
+  <div class="wrap">
+    <nav aria-label="Source types" class="type-nav">
+      {Object.entries(TYPES).map(([k, l]) => SOURCES.some((s) => s.type === k) && <a href={`#type-${k}`}>{l}</a>)}
+    </nav>
+    {Object.entries(TYPES).map(([k, label]) => {
+      const list = SOURCES.map((s, i) => ({ ...s, n: i + 1 })).filter((s) => s.type === k);
+      return list.length > 0 && (
+        <section aria-labelledby={`type-${k}`}>
+          <h2 id={`type-${k}`}>{label}</h2>
+          <ol class="bib">
+            {list.map((s) => (
+              <li id={s.id}>
+                <span class="n">[{s.n}]</span>
+                <div>
+                  <p class="ref"><span class="au">{s.authors}</span> ({s.date}). <a href={s.url} rel="noopener"><cite>{s.title}</cite></a>. {s.publication}.</p>
+                  <dl>
+                    <dt>Findings</dt><dd>{s.findings}</dd>
+                    <dt>Limitations</dt><dd>{s.limitations}</dd>
+                  </dl>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      );
+    })}
+  </div>
+</Base>
+<style>
+  .type-nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-family: var(--sans); font-size: 0.9rem; margin-bottom: 1rem; }
+  .bib { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule); }
+  .bib li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 0.5rem; padding: 1.25rem 0; border-bottom: 1px solid var(--rule); scroll-margin-top: 5rem; }
+  .bib li:target { background: color-mix(in srgb, var(--gold) 12%, var(--ivory)); }
+  .bib .n { font-family: var(--mono); font-size: 0.8rem; color: var(--gold-ink); padding-top: 0.25rem; }
+  .ref { margin: 0 0 0.5rem; max-width: 52rem; }
+  .ref cite { font-style: italic; }
+  .au { font-variant: small-caps; letter-spacing: 0.02em; }
+  .bib dl { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.1rem 1rem; margin: 0; font-family: var(--sans); font-size: 0.9rem; max-width: 52rem; }
+  @media (min-width: 48rem) { .bib dl { grid-template-columns: 7rem minmax(0, 1fr); } }
+  .bib dt { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding-top: 0.2rem; }
+  .bib dd { margin: 0 0 0.4rem; color: var(--ink-soft); }
+</style>

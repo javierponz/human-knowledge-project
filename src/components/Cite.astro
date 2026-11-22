@@ -1,0 +1,12 @@
+---
+// Numbered citation into the bibliography. Fails the build on an unknown id, so references always resolve.
+import { SOURCES } from '../data/sources.mjs';
+const { id } = Astro.props;
+const ids = String(id).split(/\s*,\s*/);
+const refs = ids.map((i) => {
+  const n = SOURCES.findIndex((s) => s.id === i);
+  if (n < 0) throw new Error(`Cite: unknown source "${i}"`);
+  return { n: n + 1, s: SOURCES[n] };
+});
+---
+{refs.map(({ n, s }) => (<a class="cite" href={`/bibliography/#${s.id}`} title={`${s.authors}, ${s.title} (${s.date})`}>[{n}]</a>))}

@@ -1,0 +1,102 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Claim from '../components/Claim.astro';
+import Cite from '../components/Cite.astro';
+import Legend from '../components/Legend.astro';
+
+// Doubling-time figures from METR, 20 Nov 2026 (metr-2026-q4). The chart below is illustrative arithmetic on
+// those published numbers, not a METR forecast.
+const METR = { doublingMonths: 3.61, ciLow: 2.08, ciHigh: 4.94, prior2025Months: 7 };
+const horizons = [
+  { span: '2026–2028', name: 'Cognitive acceleration', text: 'Increasingly autonomous agents take on long software, research and analysis tasks. Knowledge work reorganises around delegation, verification and supervision.' },
+  { span: '2028–2032', name: 'Potential intelligence explosion', text: 'If AI substantially automates AI research itself, capability gains could compound. Scientific discovery, automation and the economy could all accelerate.' },
+  { span: '2032 onward', name: 'Post-labor transition', text: 'A scenario in which advanced AI and robotics perform most economically valuable cognitive and physical tasks, and income, status and purpose must be organised without wage labour at the centre.' },
+];
+// Months for a 50% time horizon to grow 10x at a given doubling time: log2(10) * doubling.
+const tenfold = (d) => (Math.log2(10) * d).toFixed(0);
+---
+<Base title="The AI Transition" description="What METR's November 2026 capability update measures and what it does not; three planning horizons for education under rapid AI progress; and why the framework must hold under slower change.">
+  <PageHead kicker="Section 03 · The AI Transition" title="Planning for a transition we cannot date" lede="AI capabilities on long tasks are growing quickly. Measurement is hard, forecasts disagree, and the dates below are planning horizons, not predictions." />
+  <div class="wrap">
+    <div class="prose">
+      <Legend />
+      <h2>What METR measures</h2>
+      <Claim kind="evidence">
+        <p>METR is an independent research organisation that evaluates frontier AI systems. Its central metric is the <strong>50% time horizon</strong>: the length of task, measured by how long skilled humans take to complete it, that an AI agent finishes successfully half the time. In March 2025 METR reported that this horizon had doubled roughly every seven months since 2019 on its software and research-engineering tasks <Cite id="metr-2025-horizons" />.</p>
+      </Claim>
+      <h2>The November 2026 update</h2>
+      <Claim kind="evidence">
+        <p>METR's update of 20 November 2026, <em>"AI R&amp;D-relevant model capabilities are improving rapidly and are getting harder to measure"</em>, reports <Cite id="metr-2026-q4" />:</p>
+        <ul>
+          <li>Combining its Time Horizon 1.1 and Time Horizon 2 task sets, time horizons are doubling roughly every <strong>{METR.doublingMonths} months</strong> (95% confidence interval {METR.ciLow}–{METR.ciHigh} months).</li>
+          <li>A naive extrapolation of that trend would reach a 50% horizon of <strong>200 hours</strong>, the longest threshold in METR's task set, around <strong>July 2027</strong>.</li>
+          <li>Models often match or outperform skilled humans on coding problems and metric optimisation where feedback is strong; current public frontier models reach horizons of up to about 27 hours on the verifiable subset of the newer task set.</li>
+          <li>Models appear to have <strong>worse judgment than human experts</strong> on tasks with long feedback loops or where solutions must generalise, and AI judges over-rate work by similarly strong models.</li>
+          <li>The composite METR Capability Index shows <strong>no obvious general acceleration</strong>: weak to moderate evidence against general acceleration, moderate evidence against general deceleration.</li>
+        </ul>
+      </Claim>
+      <Claim kind="proposition">
+        <p>Four distinctions keep these results honest:</p>
+        <ol>
+          <li><strong>Task horizon is not general intelligence.</strong> It measures completion of well-specified, mostly software tasks at a 50% success rate.</li>
+          <li><strong>A task is not a profession.</strong> Jobs bundle many tasks, responsibilities and relationships.</li>
+          <li><strong>50% is not reliability.</strong> Delegating safely requires success rates far higher, and METR's horizons at stricter thresholds are much shorter <Cite id="metr-2025-horizons" />.</li>
+          <li><strong>Lab results are not workplace results.</strong> In METR's 2025 randomised trial, experienced developers took 19% longer with early-2025 AI tools while believing they were faster <Cite id="metr-2025-rct" />.</li>
+        </ol>
+      </Claim>
+      <h2>What this means for education</h2>
+      <Claim kind="proposition">
+        <p>The pattern in METR's data (strength where feedback is clean, weakness where it is slow or ambiguous) points directly at the capabilities education should prioritise: <a href="/capabilities/#judgment">independent judgment</a>, verification and <a href="/capabilities/#humility">epistemic humility</a>, understanding of system limitations, the ability to supervise autonomous agents and to collaborate with them. Bainbridge's "ironies of automation" explain why these cannot be left to the machines: the more automated a system, the more it depends on human supervisors whose skills automation lets wither <Cite id="bainbridge-ironies" />, and people across expertise levels tend to over-trust automated aids <Cite id="parasuraman-bias" />.</p>
+      </Claim>
+    </div>
+
+    <figure class="horizon-chart" aria-labelledby="hc-cap">
+      <figcaption id="hc-cap"><span class="meta">Illustrative arithmetic, not a forecast</span><br />How long a tenfold increase in time horizon takes at different doubling times</figcaption>
+      <div class="bars">
+        {[[`METR 2025 trend (~${METR.prior2025Months} mo)`, METR.prior2025Months], [`CI upper (${METR.ciHigh} mo)`, METR.ciHigh], [`METR Nov 2026 central (${METR.doublingMonths} mo)`, METR.doublingMonths], [`CI lower (${METR.ciLow} mo)`, METR.ciLow]].map(([label, d]) => (
+          <div class="bar-row">
+            <span class="bar-label">{label}</span>
+            <span class="bar" style={`--w:${(Number(tenfold(d)) / Number(tenfold(METR.prior2025Months))) * 100}%`}><span>{tenfold(d)} months</span></span>
+          </div>
+        ))}
+      </div>
+      <p class="meta" style="margin-top:1rem">Months = log₂(10) × doubling time. Doubling times from METR <Cite id="metr-2025-horizons,metr-2026-q4" />.</p>
+    </figure>
+
+    <div class="prose">
+      <h2>Three planning horizons</h2>
+      <Claim kind="scenario">
+        <p>For strategy, this project uses three horizons. They are planning frames under our working assumption (90% project-level confidence that advanced AI will substantially automate cognitive work), not predicted dates and not a probability attributed to any researcher.</p>
+      </Claim>
+    </div>
+    <ol class="horizons">
+      {horizons.map((h, i) => (
+        <li><span class="meta">Horizon {i + 1} · {h.span}</span><h3>{h.name}</h3><p>{h.text}</p></li>
+      ))}
+    </ol>
+    <div class="prose">
+      <Claim kind="scenario">
+        <p>The intelligence-explosion idea goes back to I. J. Good's 1965 argument that a machine able to improve machines could trigger recursive self-improvement <Cite id="good-ultraintelligent" />. The <em>AI 2027</em> scenario sketches such a path in detail <Cite id="ai-2027" />. Surveyed AI researchers, by contrast, put full automation of all occupations much later, and their answers swing widely with question wording <Cite id="grace-survey" />. METR's own conclusion is cautious: current public evidence is insufficient to rule out drastic acceleration of AI research in the next couple of years.</p>
+      </Claim>
+      <Claim kind="scenario">
+        <p>There are serious reasons to expect friction. David Shapiro, who expects a post-labor transition, argued in January 2026 that grid connections, transformers, memory and chip packaging were slowing deployment in a "digestion phase" before renewed acceleration around 2028 <Cite id="shapiro-slowing" />. Physical bottlenecks can delay the economic effects of capabilities that already exist.</p>
+      </Claim>
+      <Claim kind="proposition">
+        <p><strong>Design principle: robustness to timing.</strong> Every element of this framework must be worth learning even if the transition is slower, partial or uneven. Judgment, wisdom, craft, health, civic understanding and the arts are valuable in any of these futures. That is why the framework is built around human formation rather than around predictions about which jobs survive.</p>
+      </Claim>
+    </div>
+  </div>
+</Base>
+<style>
+  .horizon-chart { margin: 3rem 0; padding: 1.5rem; background: var(--paper); border: 1px solid var(--rule); max-width: 52rem; font-family: var(--sans); }
+  .horizon-chart figcaption { font-size: 1rem; margin-bottom: 1.25rem; }
+  .bar-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.3rem; margin-bottom: 0.9rem; }
+  @media (min-width: 40rem) { .bar-row { grid-template-columns: 15rem minmax(0, 1fr); align-items: center; } }
+  .bar-label { font-size: 0.85rem; color: var(--ink-soft); }
+  .bar { display: block; width: var(--w); min-width: 6rem; background: var(--blue); color: var(--paper); font-family: var(--mono); font-size: 0.75rem; padding: 0.35rem 0.6rem; }
+  .horizons { list-style: none; padding: 0; margin: 2rem 0 3rem; display: grid; gap: 1px; background: var(--rule); border: 1px solid var(--rule); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+  .horizons li { background: var(--paper); padding: 1.5rem; border-top: 3px dashed var(--ink-soft); }
+  .horizons h3 { margin: 0.5rem 0; }
+  .horizons p { margin: 0; color: var(--ink-soft); }
+</style>

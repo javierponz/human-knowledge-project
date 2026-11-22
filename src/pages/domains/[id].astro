@@ -1,0 +1,84 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Claim from '../../components/Claim.astro';
+import Readings from '../../components/Readings.astro';
+import { DOMAINS, family, lineage, linksOf, capabilitiesOf, fieldsOf, domain } from '../../data/framework.mjs';
+
+export function getStaticPaths() {
+  return DOMAINS.map((d, i) => ({ params: { id: d.id }, props: { d, prev: DOMAINS[(i - 1 + DOMAINS.length) % DOMAINS.length], next: DOMAINS[(i + 1) % DOMAINS.length] } }));
+}
+const { d, prev, next } = Astro.props;
+const fam = family(d.family);
+// body[0] opens with history, then says how this framework takes it up: tag only the historical sentences.
+const sentences = d.body[0].split(/(?<=\.)\s+/);
+const cut = sentences.findIndex((x) => x.startsWith(d.name) || /^(This|In this) framework/.test(x));
+if (cut < 1) throw new Error(`${d.id}: body[0] must open with history, then a sentence starting "${d.name}" or "In this framework"`);
+const history = sentences.slice(0, cut).join(' ');
+const framing = sentences.slice(cut).join(' ');
+---
+<Base title={`${d.name}: ${d.title}`} description={`Domain ${d.numeral} of The Human Knowledge Project. ${d.question} ${d.summary}`}>
+  <PageHead kicker={`Domain ${d.numeral} · ${fam.name}`} title={d.name} lede={d.title} emblem={d.id}>
+    <p class="question">{d.question}</p>
+  </PageHead>
+  <div class="wrap cols">
+    <article class="prose">
+      <p class="lede" style="font-size:1.2rem">{d.summary}</p>
+      <h2>Scope</h2>
+      <ul class="tags" aria-label="Disciplines">{d.disciplines.map((x) => <li>{x}</li>)}</ul>
+
+      <h2>From the old curriculum</h2>
+      <Claim kind="history">
+        <p>{history}</p>
+      </Claim>
+      <p>{framing}</p>
+      <p class="meta">Lineage: {d.lineage.map((l) => lineage(l).name).join(' · ')} — <a href={`/framework/?domain=${d.id}`}>see it on the map</a></p>
+
+      <h2>Why it matters now</h2>
+      <Claim kind="proposition">
+        <p>{d.body[1]}</p>
+        <p><strong>With AI:</strong> {d.ai}</p>
+      </Claim>
+
+      <h2>What cultivation looks like</h2>
+      <Claim kind="proposition">
+        <p>Illustrative practices for learners of any age, not a syllabus:</p>
+        <ul>{d.practices.map((p) => <li>{p}</li>)}</ul>
+      </Claim>
+
+      <h2>Beyond one tradition</h2>
+      <Claim kind="history"><p>{d.traditions}</p></Claim>
+
+      <h2>Connections</h2>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">Domains that share disciplines with {d.name}</caption>
+          <thead><tr><th scope="col">Shares with</th><th scope="col">Through</th></tr></thead>
+          <tbody>{linksOf(d.id).map((l) => <tr><td><a href={`/domains/${l.other}/`}>{domain(l.other).name}</a></td><td>{l.shared}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </article>
+    <aside class="side">
+      <section class="aside" aria-labelledby="cap-h">
+        <h2 id="cap-h">Capabilities cultivated</h2>
+        <ul>{capabilitiesOf(d.id).map((c) => <li><a href={`/capabilities/#${c.id}`}>{c.name}</a></li>)}</ul>
+        {fieldsOf(d.id).length > 0 && (<><h3>Fields it serves</h3><ul>{fieldsOf(d.id).map((f) => <li><a href="/framework/#fields">{f.name}</a></li>)}</ul></>)}
+      </section>
+      <Readings ids={d.readings} />
+    </aside>
+  </div>
+  <nav class="wrap pager" aria-label="Other domains">
+    <a href={`/domains/${prev.id}/`} rel="prev"><span class="meta">← Domain {prev.numeral}</span>{prev.name}</a>
+    <a href="/domains/">All domains</a>
+    <a href={`/domains/${next.id}/`} rel="next"><span class="meta">Domain {next.numeral} →</span>{next.name}</a>
+  </nav>
+</Base>
+<style>
+  .question { font-family: var(--serif-display); font-style: italic; font-size: clamp(1.3rem, 2.4vw, 1.8rem); color: var(--burgundy); max-width: 32ch; margin-top: 1.5rem; }
+  .side { display: grid; gap: 1.5rem; align-content: start; }
+  .side ul { padding-left: 1.2rem; margin: 0 0 0.5rem; }
+  .side h3 { font-size: 1rem; margin-top: 1rem; }
+  .pager { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); font-family: var(--serif-display); font-size: 1.2rem; }
+  .pager a { display: flex; flex-direction: column; text-decoration: none; }
+  .pager a[rel='next'] { text-align: right; }
+</style>

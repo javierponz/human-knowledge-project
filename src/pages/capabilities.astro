@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Claim from '../components/Claim.astro';
+import Cite from '../components/Cite.astro';
+import Legend from '../components/Legend.astro';
+import { CAPABILITIES, AI_FLUENCY, DOMAINS, domain } from '../data/framework.mjs';
+---
+<Base title="Human Capabilities" description="Ten transversal human capabilities, from independent judgment to lifelong learning, and AI fluency: what people should become able to do across every domain of knowledge.">
+  <PageHead kicker="Section 06 · Human Capabilities" title="What a person becomes able to do" lede="Domains describe what there is to understand. Capabilities describe who a person becomes. They are developed across all ten domains, each most directly in a few." />
+  <div class="wrap">
+    <div class="prose">
+      <Legend />
+      <Claim kind="proposition">
+        <p>The distinction matters. A curriculum of domains alone produces people who know about many things. A curriculum aimed at capabilities produces people who can judge, create, care and act. The capability approach of Sen and Nussbaum makes a parallel move in development economics: judge progress by what people are actually able to do and be <Cite id="sen-development" />.</p>
+        <p>The objective is not to train people to compete with AI at every task. It is to form people who keep their agency in a world where AI may exceed their abilities in many cognitive domains.</p>
+      </Claim>
+    </div>
+
+    <ol class="caps">
+      {CAPABILITIES.map((c) => (
+        <li id={c.id}>
+          <span class="num" aria-hidden="true">{c.numeral.padStart(2, '0')}</span>
+          <div>
+            <h2>{c.name}</h2>
+            <p>{c.definition}</p>
+            <p class="ai"><strong>In the age of AI.</strong> {c.ai}</p>
+            <p class="meta">Cultivated most directly in {c.domains.map((d, i) => <>{i > 0 && ' · '}<a href={`/domains/${d}/`}>{domain(d).name}</a></>)}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <section id="ai-fluency" class="fluency" aria-labelledby="fluency-h">
+      <p class="kicker">Transversal literacy</p>
+      <h2 id="fluency-h" style="margin-top:0">{AI_FLUENCY.name}</h2>
+      <p class="lede">{AI_FLUENCY.definition}</p>
+      <ol class="components">
+        {AI_FLUENCY.components.map(([name, text]) => <li><strong>{name}.</strong> {text}</li>)}
+      </ol>
+      <div class="prose">
+        <Claim kind="evidence">
+          <p>Research on human-automation interaction gives reasons to take this literacy seriously. People over-rely on automated aids, experts included, and training alone only partly corrects it <Cite id="parasuraman-bias" />. Highly automated systems leave supervisors out of practice exactly when they are needed <Cite id="bainbridge-ironies" />. Early AI-literacy research defined competencies for evaluating and collaborating with AI before today's agents existed <Cite id="long-magerko-literacy" />. METR's 2026 results show models weakest where feedback is slow or ambiguous <Cite id="metr-2026-q4" />, which is where human oversight is hardest.</p>
+        </Claim>
+      </div>
+    </section>
+
+    <h2>The capability matrix</h2>
+    <p class="prose">Where each capability is cultivated most directly. All capabilities are exercised in all domains; the marks show emphasis, not exclusivity.</p>
+    <div class="table-wrap">
+      <table class="matrix">
+        <caption class="sr-only">Capabilities (rows) and the domains where each is cultivated most directly (columns)</caption>
+        <thead>
+          <tr><th scope="col">Capability</th>{DOMAINS.map((d) => <th scope="col"><abbr title={d.title}>{d.name}</abbr></th>)}</tr>
+        </thead>
+        <tbody>
+          {[...CAPABILITIES, { id: 'ai-fluency', name: AI_FLUENCY.name, domains: AI_FLUENCY.domains }].map((c) => (
+            <tr>
+              <th scope="row"><a href={`#${c.id}`}>{c.name}</a></th>
+              {DOMAINS.map((d) => <td class={c.domains.includes(d.id) ? 'on' : ''}>{c.domains.includes(d.id) ? <span aria-label="primary">●</span> : <span class="sr-only">—</span>}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</Base>
+<style>
+  .caps { list-style: none; padding: 0; margin: 3rem 0; border-top: 1px solid var(--rule); }
+  .caps li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: 1rem; padding: 2rem 0; border-bottom: 1px solid var(--rule); scroll-margin-top: 5rem; }
+  @media (min-width: 48rem) { .caps li { grid-template-columns: 6rem minmax(0, 46rem); } }
+  .caps .num { font-family: var(--serif-display); font-size: clamp(2rem, 4vw, 3rem); color: var(--gold); line-height: 1; }
+  .caps h2 { margin: 0 0 0.5rem; font-size: clamp(1.4rem, 2.4vw, 1.9rem); }
+  .caps .ai { color: var(--ink-soft); }
+  .fluency { background: var(--paper); border: 1px solid var(--rule); border-top: 4px solid var(--burgundy); padding: clamp(1.5rem, 4vw, 3rem); margin: 2rem 0 3rem; scroll-margin-top: 5rem; }
+  .components { columns: 2 20rem; column-gap: 2.5rem; padding-left: 1.4rem; margin: 2rem 0; }
+  .components li { break-inside: avoid; margin-bottom: 0.8rem; }
+  .matrix td { text-align: center; color: var(--burgundy); }
+  .matrix td.on { background: color-mix(in srgb, var(--burgundy) 8%, var(--paper)); }
+  .matrix th abbr { text-decoration: none; }
+  .matrix thead th { writing-mode: vertical-rl; white-space: nowrap; vertical-align: bottom; padding: 0.6rem 0.3rem; }
+  @supports (writing-mode: sideways-lr) { .matrix thead th { writing-mode: sideways-lr; } }
+  .matrix thead th:first-child { writing-mode: horizontal-tb; }
+  .matrix tbody th { font-family: var(--sans); text-transform: none; letter-spacing: 0; font-size: 0.88rem; background: var(--paper); white-space: nowrap; }
+</style>

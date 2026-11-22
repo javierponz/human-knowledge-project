@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { SECTIONS } from '../data/nav.mjs';
+---
+<Base title="Page not found" description="This page does not exist. Browse the sections of The Human Knowledge Project." showNext={false}>
+  <PageHead kicker="Error 404" title="This page is not on the map" lede="It may have moved, or never existed. Every section of the project is listed below." />
+  <div class="wrap prose">
+    <ol>{SECTIONS.map((s) => <li><a href={s.href}>{s.label}</a></li>)}</ol>
+    <p><a href="/">Return to the home page</a></p>
+  </div>
+</Base>

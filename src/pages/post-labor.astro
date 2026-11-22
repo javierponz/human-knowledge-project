@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Claim from '../components/Claim.astro';
+import Cite from '../components/Cite.astro';
+import Legend from '../components/Legend.astro';
+const constraints = [
+  ['Ownership of AI systems', 'Who owns frontier models, data centres and the data they are trained on decides who receives the returns.'],
+  ['Robotics and infrastructure', 'Physical automation requires factories, fleets and maintenance; owning them is a deep moat.'],
+  ['Access to computation', 'Compute is concentrated in a few firms and countries; access shapes who can build and who can only use.'],
+  ['Energy and materials', 'Grids, transformers, minerals and chips do not scale at the speed of software.'],
+  ['Housing and land', 'Land is fixed in supply; cheaper cognition does not make cities larger.'],
+  ['Economic distribution', 'If wages stop distributing purchasing power, something else must: dividends, ownership, transfers or services.'],
+  ['Participation without wage labour', 'Contribution, recognition and voice have been organised around jobs; alternatives must be built.'],
+  ['Status and identity', 'Professional identity anchors self-respect and social standing for many people.'],
+  ['Institutional adaptation', 'Tax, welfare, education and law assume employment; they change slowly.'],
+  ['Transition unemployment', 'Displacement can arrive years before new institutions do.'],
+  ['Political and cultural legitimacy', 'Any settlement must be accepted as fair to last.'],
+];
+---
+<Base title="Post-Labor Economics" description="Why a post-labor economy does not automatically mean utopia: ownership, energy, land, distribution, identity and legitimacy, drawing on David Shapiro's post-labor framework and its critics.">
+  <PageHead kicker="Section 08 · Post-Labor Economics" title="Post-labor does not mean post-scarcity" lede="If machines do most economically valuable work, the questions shift from what people can earn to what they own, what they can reach and what they live for. None of the answers are automatic." />
+  <div class="wrap">
+    <div class="prose">
+      <Legend />
+      <h2>The post-labor hypothesis</h2>
+      <Claim kind="scenario">
+        <p>David Shapiro defines post-labor economics as the study of an economy in which human labour costs become negligible and economic growth decouples from human work <Cite id="shapiro-what-ple" />. In his account automation advances wherever machines are better, faster, cheaper or safer, following agriculture and manufacturing into cognitive services <Cite id="shapiro-ple-pt1" />. We read his work as a strategic and philosophical scenario framework, not as peer-reviewed measurement.</p>
+      </Claim>
+      <Claim kind="scenario">
+        <p>Seven propositions from Shapiro's framework shape this project's planning:</p>
+        <ol>
+          <li>AI and robotics may progressively reduce the need for human labour.</li>
+          <li>Post-labor does not necessarily mean post-scarcity <Cite id="shapiro-what-ple" />.</li>
+          <li>Physical resources remain constrained: his "post-labor enterprise" is bounded by mass, distance, time and heat <Cite id="shapiro-enterprise" />.</li>
+          <li>Ownership of productive systems becomes increasingly important; land, capital and legal liability remain when labour drops out <Cite id="shapiro-enterprise" />.</li>
+          <li>Traditional employment may lose its central role in economic organisation.</li>
+          <li>Without new ways to distribute purchasing power, the default drifts towards concentration, which he calls techno-feudalism <Cite id="shapiro-capitalism" />.</li>
+          <li>Human identity and purpose may need alternatives to professional identity.</li>
+        </ol>
+      </Claim>
+      <Claim kind="evidence">
+        <p>The empirical record is mixed and contested. Autor shows that automation has historically complemented as well as replaced labour <Cite id="autor-jobs" />. Acemoglu and Restrepo find that in recent US decades automation displaced workers faster than new tasks reinstated them <Cite id="acemoglu-restrepo-tasks" />. Neither result settles what general-purpose AI will do; both warn against treating the outcome as fixed. Keynes predicted in 1930 that productivity would free his grandchildren for leisure; instead, most gains were taken as consumption <Cite id="keynes-grandchildren" />.</p>
+      </Claim>
+    </div>
+
+    <h2>Why it is not automatically utopia</h2>
+    <ol class="constraints">
+      {constraints.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}
+    </ol>
+
+    <div class="prose">
+      <Claim kind="proposition">
+        <p>Acemoglu and Johnson's history of technology reaches a similar conclusion from a different direction: the benefits of new technology were broadly shared only when institutions and countervailing power forced it <Cite id="acemoglu-johnson-power" />. Shapiro's remedies, such as dividends on machine rents, public or "sovereign" equity in automated infrastructure and broader capital ownership <Cite id="shapiro-capitalism" />, are proposals to be debated, not conclusions.</p>
+      </Claim>
+
+      <h2>What this means for education</h2>
+      <Claim kind="proposition">
+        <p>This project does not prescribe a political programme. It argues that citizens need enough economics, history and political philosophy (<a href="/domains/civitas/">CIVITAS</a>, <a href="/domains/ethos/">ETHOS</a>) to take part in deciding how a post-labor economy is organised, and enough understanding of physical constraints (<a href="/domains/physica/">PHYSICA</a>) to see through promises of effortless abundance. An education that leaves people unable to understand who owns the machines leaves them unable to govern them.</p>
+        <p>For the evidence base on labour share, cash-transfer trials and ownership models, see our sister project, the <a href="https://post-labor-wiki.technoir.cloud/">Post-Labor Wiki</a> <Cite id="plw" />.</p>
+      </Claim>
+    </div>
+  </div>
+</Base>
+<style>
+  .constraints { list-style: none; padding: 0; margin: 1.5rem 0 3rem; display: grid; gap: 1px; background: var(--rule); border: 1px solid var(--rule); grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); counter-reset: c; }
+  .constraints li { background: var(--paper); padding: 1.25rem 1.4rem; counter-increment: c; }
+  .constraints li::before { content: counter(c, decimal-leading-zero); font-family: var(--mono); font-size: 0.75rem; color: var(--gold-ink); }
+  .constraints h3 { font-size: 1.15rem; margin: 0.4rem 0; }
+  .constraints p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
+</style>

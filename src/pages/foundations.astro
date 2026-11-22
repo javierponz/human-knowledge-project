@@ -1,0 +1,134 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Claim from '../components/Claim.astro';
+import Cite from '../components/Cite.astro';
+import Legend from '../components/Legend.astro';
+import { LINEAGE, DOMAINS } from '../data/framework.mjs';
+
+const timeline = [
+  ['c. 390 BCE', 'Isocrates and Plato found rival schools in Athens: rhetoric for civic life, and mathematics and dialectic for philosophy.', 'plato-republic'],
+  ['c. 350 BCE', 'Aristotle argues that education should prepare citizens for leisure (scholē), not only for useful work.', 'aristotle-politics'],
+  ['c. 300 BCE', 'Kautilya\'s Arthashastra lists four fields of learning, including economics and government.', 'kautilya-arthashastra'],
+  ['1st c. BCE', 'Varro\'s nine disciplines (lost) include medicine and architecture beside the later seven arts.', 'stahl-capella'],
+  ['c. 410–439', 'Martianus Capella\'s allegory fixes the canonical seven liberal arts.', 'stahl-capella'],
+  ['c. 500', 'Boethius names the mathematical arts the quadrivium.', 'sep-boethius'],
+  ['c. 870–950', 'Al-Farabi\'s Enumeration of the Sciences classifies language, logic, mathematics, physics, metaphysics and politics.', 'sep-farabi'],
+  ['c. 1120s', 'Hugh of St Victor\'s Didascalicon places seven mechanical arts beside the liberal arts.', 'hugh-didascalicon'],
+  ['c. 1200', 'Universities at Bologna, Paris and Oxford: an arts course before theology, law or medicine.', 'rashdall-universities'],
+  ['1377', 'Ibn Khaldun\'s Muqaddimah analyses crafts and sciences as products of social organisation.', 'ibn-khaldun'],
+  ['c. 1400–1460', 'Humanists (Vergerio, Bruni, Guarino, Vittorino) build the studia humanitatis.', 'kallendorf-humanist'],
+  ['1657', 'Comenius\' Great Didactic: teach all things to all people.', 'comenius-didactica'],
+  ['1751', 'The Encyclopédie draws all human knowledge as a single tree.', 'encyclopedie-tree'],
+  ['1763', 'Prussia\'s school regulations require elementary schooling.', 'melton-prussia'],
+  ['1852', 'Newman lectures on the idea of a university; Massachusetts makes school attendance compulsory.', 'newman-idea,mass-1852'],
+  ['1916', 'Dewey\'s Democracy and Education.', 'dewey-democracy'],
+  ['1918', 'Bobbitt\'s The Curriculum applies scientific management to schooling.', 'bobbitt-curriculum'],
+  ['1972', 'UNESCO\'s Learning to Be makes lifelong education a global goal.', 'unesco-faure'],
+  ['1996', 'UNESCO\'s Delors report: learning to know, to do, to live together, to be.', 'unesco-delors'],
+];
+---
+<Base title="Historical Foundations" description="From Greek paideia and the seven liberal arts to Renaissance humanism, the industrial school and non-Western traditions of learning: the history behind a new architecture of knowledge.">
+  <PageHead kicker="Section 02 · Historical Foundations" title="Where the liberal arts came from, and what they became" lede="The Trivium and Quadrivium are our starting point, not our template. This section sets out what they were, how they changed, and how other civilisations organised knowledge." />
+  <div class="wrap">
+    <div class="prose">
+      <Legend />
+
+      <h2>Greek paideia and the free person</h2>
+      <Claim kind="history">
+        <p>For the Greeks, <em>paideia</em> meant formation: the shaping of a person for a whole life in the city. In fourth-century BCE Athens, Isocrates taught rhetoric as the art of civic leadership, while Plato's <em>Republic</em> set out a mathematical course of arithmetic, plane and solid geometry, astronomy and harmonics as preparation for dialectic <Cite id="plato-republic" />. Aristotle argued that the city should educate its citizens publicly and for the right use of leisure, not only for useful skills <Cite id="aristotle-politics" />. Both took for granted that most manual and domestic labour was done by others, including enslaved people.</p>
+      </Claim>
+
+      <h2>Rome and the <em>artes liberales</em></h2>
+      <Claim kind="history">
+        <p>Roman authors called these studies the liberal arts, the arts of the free. Cicero and Quintilian joined them to the training of the orator. Varro's encyclopedia of nine disciplines included medicine and architecture, later dropped from the canon <Cite id="stahl-capella" />. Seneca, a Stoic, asked whether these arts made anyone virtuous and concluded that they were only a preparation for philosophy <Cite id="seneca-88" />.</p>
+      </Claim>
+
+      <h2>The seven liberal arts</h2>
+      <Claim kind="history">
+        <p>Martianus Capella's fifth-century allegory, <em>The Marriage of Philology and Mercury</em>, presents seven arts as bridesmaids, and its list became canonical <Cite id="stahl-capella" />. Boethius and Cassiodorus carried the mathematical and literary arts into the early Middle Ages; Boethius gave the four mathematical arts the name <em>quadrivium</em> <Cite id="sep-boethius,sep-liberal-arts" />. The medieval scheme understood them this way:</p>
+      </Claim>
+    </div>
+
+    <div class="arts">
+      <section aria-labelledby="trivium-h">
+        <h3 id="trivium-h">Trivium <span class="meta">the three ways of language</span></h3>
+        <dl>
+          {LINEAGE.filter((l) => l.group === 'Trivium').map((l) => (<><dt>{l.name}</dt><dd>{l.note} <span class="meta">→ {DOMAINS.filter((d) => d.lineage.includes(l.id)).map((d) => d.name).join(', ')}</span></dd></>))}
+        </dl>
+      </section>
+      <section aria-labelledby="quadrivium-h">
+        <h3 id="quadrivium-h">Quadrivium <span class="meta">the four ways of number</span></h3>
+        <dl>
+          {LINEAGE.filter((l) => l.group === 'Quadrivium').map((l) => (<><dt>{l.name}</dt><dd>{l.note} <span class="meta">→ {DOMAINS.filter((d) => d.lineage.includes(l.id)).map((d) => d.name).join(', ')}</span></dd></>))}
+        </dl>
+      </section>
+    </div>
+
+    <div class="prose">
+      <Claim kind="history">
+        <p>In the universities that formed from about 1200, the arts course, including Aristotle's natural and moral philosophy, prepared students for the higher faculties of theology, law and medicine <Cite id="rashdall-universities" />. Hugh of St Victor's <em>Didascalicon</em> had already argued for seven <em>mechanical</em> arts: fabric-making, armament, commerce (including navigation), agriculture, hunting, medicine and theatrics <Cite id="hugh-didascalicon" />. They were ranked below the liberal arts, a hierarchy of head over hand that this project rejects.</p>
+      </Claim>
+
+      <h2>Renaissance humanism and the universal person</h2>
+      <Claim kind="history">
+        <p>From around 1400, Italian humanists such as Vergerio, Bruni and Guarino built the <em>studia humanitatis</em>: grammar, rhetoric, poetry, history and moral philosophy, read in classical sources <Cite id="kallendorf-humanist" />. Vittorino da Feltre's school at Mantua combined these studies with physical training and play. Burckhardt's 1860 history made the "many-sided" <em>uomo universale</em> the symbol of the age <Cite id="burckhardt-renaissance" />.</p>
+        <p>Leonardo da Vinci worked from observation rather than from the Latin curriculum he lacked. His notebooks move between painting, anatomy, hydraulics, flight and machines, unified by drawing as a way of thinking <Cite id="kemp-leonardo" />.</p>
+      </Claim>
+      <Claim kind="proposition">
+        <p>Five humanist principles carry forward into this framework: interdisciplinary development; integration of art and science; independent observation; craft and experiment as forms of knowing; and the conviction that learning serves human flourishing. Burckhardt's contrast between a "collective" Middle Ages and an "individual" Renaissance is now regarded as overstated; we take the ideal, not the myth.</p>
+      </Claim>
+
+      <h2>From the encyclopedia to the industrial school</h2>
+      <Claim kind="history">
+        <p>Comenius argued in the seventeenth century for teaching all things to all people, girls and boys, rich and poor <Cite id="comenius-didactica" />. The <em>Encyclopédie</em> of Diderot and d'Alembert (1751) drew all knowledge as a single tree divided by memory, reason and imagination, after Francis Bacon <Cite id="encyclopedie-tree" />.</p>
+        <p>Mass schooling arrived with the modern state and industrial economy: Prussian regulations of 1763 <Cite id="melton-prussia" />, Massachusetts' attendance law of 1852 <Cite id="mass-1852" />, England's 1870 Education Act <Cite id="uk-1870" />. Universities divided into specialised disciplines. In 1918 Bobbitt proposed deriving the curriculum from the tasks of adult working and civic life <Cite id="bobbitt-curriculum" />.</p>
+      </Claim>
+      <Claim kind="proposition">
+        <p>This was not simply a fall from liberal to vocational education. Mass schooling spread literacy and opportunity on a scale no earlier system attempted; the research university created modern science. Dewey rejected the very split between liberal and vocational learning <Cite id="dewey-democracy" />, and Newman defended knowledge as its own end within a professionalising century <Cite id="newman-idea" />. The tension between education as an instrument and education as an end has run through the whole modern period. AI sharpens it by weakening the instrumental case.</p>
+      </Claim>
+
+      <h2>Twentieth-century critics and visions</h2>
+      <Claim kind="history">
+        <p>Josef Pieper argued in 1948 that a "world of total work" leaves no room for the leisure on which culture rests <Cite id="pieper-leisure" />. Hannah Arendt located education in the responsibility of adults to introduce the young to a common world they will renew <Cite id="arendt-crisis" />. Ivan Illich criticised the confusion of schooling with learning and of credentials with competence <Cite id="illich-deschooling" />. UNESCO reports in 1972 and 1996 made lifelong learning and "learning to be" global aims <Cite id="unesco-faure,unesco-delors" />. Amartya Sen and Martha Nussbaum shifted the measure of development and of education from income towards capabilities and democratic citizenship <Cite id="sen-development,nussbaum-notforprofit" />.</p>
+      </Claim>
+
+      <h2>Other architectures of learning</h2>
+      <Claim kind="history">
+        <p>The European liberal arts are one tradition among several that organised knowledge with comparable ambition:</p>
+        <ul>
+          <li><strong>China.</strong> The Zhou-era "six arts" (rites, music, archery, charioteering, calligraphy and mathematics) joined bodily, aesthetic, ethical and intellectual formation; Confucian learning paired study with self-cultivation <Cite id="sep-confucius" />.</li>
+          <li><strong>South Asia.</strong> Kautilya's <em>Arthashastra</em> lists philosophy and reasoning, the Vedas, economics and government as fields of learning <Cite id="kautilya-arthashastra" />. Monastic universities such as Nalanda drew students across Asia for centuries.</li>
+          <li><strong>The Islamic world.</strong> Al-Farabi classified the sciences from language and logic through mathematics, including music, optics and mechanics, to physics, metaphysics and political science <Cite id="sep-farabi" />. Ibn Khaldun analysed how sciences and crafts depend on social organisation <Cite id="ibn-khaldun" />.</li>
+          <li><strong>Indigenous knowledge systems.</strong> Many Indigenous traditions treat knowing as relational, practical and reciprocal, joining ecology, ethics and craft <Cite id="kimmerer-sweetgrass" />.</li>
+        </ul>
+      </Claim>
+      <Claim kind="proposition">
+        <p>These traditions are not footnotes to Europe. Several of them, such as the Confucian place for bodily arts, Kautilya's inclusion of economics and government, and al-Farabi's mathematics of mechanics and music, anticipate parts of our architecture better than the seven arts do. The framework treats the classical European tradition as a historical starting point, not a monopoly on knowledge.</p>
+      </Claim>
+    </div>
+
+    <section aria-labelledby="timeline-h" style="margin-top:4rem">
+      <h2 id="timeline-h">Timeline</h2>
+      <ol class="timeline">
+        {timeline.map(([date, text, cite]) => (
+          <li><span class="date">{date}</span><span class="what">{text} <Cite id={cite} /></span></li>
+        ))}
+      </ol>
+    </section>
+  </div>
+</Base>
+<style>
+  .arts { display: grid; gap: 1px; background: var(--rule); border: 1px solid var(--rule); grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); margin: 1rem 0 3rem; }
+  .arts section { background: var(--paper); padding: 1.5rem; }
+  .arts h3 { margin-top: 0; }
+  .arts h3 .meta { display: block; margin-top: 0.3rem; }
+  .arts dt { font-family: var(--serif-display); font-size: 1.15rem; margin-top: 0.8rem; }
+  .arts dd { margin: 0.1rem 0 0; color: var(--ink-soft); font-size: 0.98rem; }
+  .arts dd .meta { display: block; color: var(--gold-ink); margin-top: 0.15rem; }
+  .timeline { list-style: none; padding: 0; margin: 0; border-left: 1px solid var(--rule-strong); }
+  .timeline li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.2rem; padding: 0 0 1.2rem 1.5rem; position: relative; }
+  .timeline li::before { content: ''; position: absolute; left: -5px; top: 0.45rem; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); }
+  @media (min-width: 48rem) { .timeline li { grid-template-columns: 9rem minmax(0, 1fr); gap: 1.5rem; } }
+  .timeline .date { font-family: var(--mono); font-size: 0.8rem; color: var(--gold-ink); padding-top: 0.2rem; }
+</style>

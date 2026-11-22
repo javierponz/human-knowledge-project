@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Constellation from '../components/Constellation.astro';
+import Claim from '../components/Claim.astro';
+import Cite from '../components/Cite.astro';
+import { DOMAINS, FAMILIES, FIELDS, LINKS, LINEAGE, domain } from '../data/framework.mjs';
+---
+<Base title="The Knowledge Architecture" description="An interactive map of ten domains of human knowledge: their shared disciplines, their lineage in the Trivium, Quadrivium and medieval faculties, the capabilities they cultivate and the fields that span them.">
+  <PageHead kicker="Section 04 · The Knowledge Architecture" title="A map with reasons" lede="Ten domains, each defined by a fundamental question. Every line on the map stands for named shared disciplines; every position on the ring for kinship; every gold label for a historical ancestor." />
+  <div class="wrap">
+    <Constellation id="framework-map" />
+
+    <noscript><p class="aside" style="margin-top:1rem">The map's lenses need JavaScript. Everything it shows is also set out in the tables below.</p></noscript>
+
+    <div class="prose" style="margin-top:4rem">
+      <h2>How to read the map</h2>
+      <Claim kind="proposition">
+        <ul>
+          <li><strong>The ring.</strong> Domains are ordered so that neighbours share the most, and grouped into four families: <em>{FAMILIES.map((f) => f.name).join(', ')}</em>. The order closes on itself: EPISTEME, the study of knowing, leads back to LOGOS, the study of meaning.</li>
+          <li><strong>Chords.</strong> A curve joins two domains only where they share named disciplines ({LINKS.length} pairs). Neighbours join with shallow curves; distant domains with deep ones.</li>
+          <li><strong>Lineage.</strong> Gold labels outside the ring are the arts and faculties of the historical curriculum; dashed lines show which domains they became.</li>
+          <li><strong>Capabilities and fields.</strong> These lenses light up the domains where a capability is cultivated most directly, or that a cross-domain field spans.</li>
+        </ul>
+      </Claim>
+    </div>
+
+    <h2>Relationships</h2>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">Pairs of domains and the disciplines they share</caption>
+        <thead><tr><th scope="col">Domains</th><th scope="col">Shared disciplines</th></tr></thead>
+        <tbody>
+          {LINKS.map((l) => <tr><td><a href={`/domains/${l.a}/`}>{domain(l.a).name}</a> · <a href={`/domains/${l.b}/`}>{domain(l.b).name}</a></td><td>{l.shared}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Lineage: what the old curriculum became</h2>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">Historical arts and faculties and the domains that inherit them</caption>
+        <thead><tr><th scope="col">Historical art or faculty</th><th scope="col">Group</th><th scope="col">Became</th></tr></thead>
+        <tbody>
+          {LINEAGE.map((l) => <tr><td><strong>{l.name}</strong><br /><span style="color:var(--muted)">{l.note}</span></td><td>{l.group}</td><td>{DOMAINS.filter((d) => d.lineage.includes(l.id)).map((d) => d.name).join(', ')}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="fields">Cross-domain fields</h2>
+    <div class="prose">
+      <Claim kind="proposition">
+        <p>A <strong>domain</strong> is defined by a fundamental question about the world or about human beings. A <strong>field</strong> is an applied practice that draws on several domains to act in the world. Engineering, medicine and education are fields: each would be impoverished if cut off from the domains it depends on. Treating them as spans keeps the taxonomy small and lets new fields (synthetic biology, AI governance, space settlement) appear without redrawing the map.</p>
+      </Claim>
+    </div>
+    <div class="grid-cards">
+      {FIELDS.map((f) => (
+        <div class="card">
+          <h3>{f.name}</h3>
+          <p>{f.note}</p>
+          <p class="meta">Spans {f.domains.map((d) => domain(d).name).join(' · ')}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="prose">
+      <h2 id="validation">Validating the taxonomy</h2>
+      <p>The brief asked six questions before publishing the ten domains as anything more than provisional. Our answers, with reasons:</p>
+      <Claim kind="proposition">
+        <h3>Is a major category missing?</h3>
+        <p>We checked the proposal against four other classifications: the medieval arts and faculties <Cite id="rashdall-universities" />, al-Farabi's enumeration of the sciences <Cite id="sep-farabi" />, the <em>Encyclopédie</em> tree <Cite id="encyclopedie-tree" /> and Kautilya's four fields <Cite id="kautilya-arthashastra" />. Every category in them maps to at least one domain. Two gaps in the original brief were closed: <strong>religious and contemplative traditions</strong> are now named in ETHOS, and <strong>care</strong> is named in PRAXIS. Health is held by BIOS, law by CIVITAS, environment by the PHYSICA–BIOS–CIVITAS span.</p>
+        <h3>Do domains overlap too much?</h3>
+        <p>Two boundaries need explicit rules. <em>RATIO and MATHEMATICA</em>: RATIO studies reasoning and systems as processes (logic, computation, cybernetics); MATHEMATICA studies abstract structures and quantity. <em>EPISTEME and ETHOS</em>: EPISTEME asks how we know; ETHOS asks what we should value. Overlap at boundaries is drawn on the map, not hidden.</p>
+        <h3>Should engineering be its own domain?</h3>
+        <p>No. Engineering is a field spanning PHYSICA, MATHEMATICA, RATIO and PRAXIS. A separate domain would split its science from its craft. It is shown explicitly as a field so it is never invisible.</p>
+        <h3>Should education be transversal?</h3>
+        <p>Yes. Education is a field (EPISTEME, BIOS, ETHOS, CIVITAS), and metacognition and lifelong learning are a capability. The whole framework is, in effect, its curriculum.</p>
+        <h3>Are spirituality and religion represented?</h3>
+        <p>Now explicitly: ETHOS includes religious and contemplative traditions, and a cross-domain field of religious and contemplative studies spans ETHOS, LOGOS, CIVITAS and ARS. Whether contemplative practice deserves its own domain remains an <a href="/open-questions/">open question</a>.</p>
+        <h3>Can it accommodate future disciplines?</h3>
+        <p>New disciplines enter as members of a domain, as new links between domains, or as new fields. A new domain is warranted only by a new fundamental question that none of the ten asks. The number ten is a result, not a rule.</p>
+      </Claim>
+    </div>
+  </div>
+</Base>

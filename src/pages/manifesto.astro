@@ -1,0 +1,121 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Claim from '../components/Claim.astro';
+import Cite from '../components/Cite.astro';
+import Legend from '../components/Legend.astro';
+const parts = [
+  ['origins', 'The origins of liberal education'],
+  ['seven', 'The Trivium and the Quadrivium'],
+  ['renaissance', 'Renaissance interdisciplinary knowledge'],
+  ['industrial', 'Industrial education and specialisation'],
+  ['acceleration', 'Artificial intelligence and cognitive acceleration'],
+  ['decoupling', 'The possible decoupling of labour and production'],
+  ['power', 'The problem of technological power'],
+  ['formation', 'The need for renewed human formation'],
+  ['proposal', 'A new knowledge architecture'],
+];
+---
+<Base title="Manifesto" description="Why human formation must be renewed in the age of artificial intelligence: from Greek paideia and the seven liberal arts to a new architecture of human knowledge, in nine movements.">
+  <PageHead kicker="Manifesto · Version 0.1 · November 2026" title="What should we become next?" lede="A manifesto in nine movements: from the schools of Athens to the age of artificial intelligence, and why the old question of what is worth learning has become urgent again." />
+  <div class="wrap cols">
+    <article class="prose">
+      <Legend />
+      <p style="margin-top:1.5rem">The Trivium taught generations how to think and communicate. The Quadrivium taught them how to understand mathematical order. Neither was designed for a world in which machines read, write, calculate and reason. This manifesto argues that such a world calls not for less education but for a different idea of what education is for.</p>
+
+      <h2 id="origins"><span class="meta">I.</span> The origins of liberal education</h2>
+      <Claim kind="history">
+        <p>Greek <em>paideia</em> meant the formation of a whole person for life in the city. Plato's <em>Republic</em> describes a higher curriculum of arithmetic, geometry, astronomy and harmonics leading to dialectic <Cite id="plato-republic" />. Aristotle argued that citizens should be educated for the noble use of leisure, <em>scholē</em>, the word from which "school" descends, and not only for useful occupations <Cite id="aristotle-politics" />.</p>
+        <p>Rome named these studies the <em>artes liberales</em>: the arts fit for a free person. Even then they had critics. Seneca asked whether such studies made anyone good, and answered that they only prepared the mind for philosophy <Cite id="seneca-88" />.</p>
+      </Claim>
+      <Claim kind="proposition">
+        <p>The tradition began with an honest contradiction. It aimed at freedom of mind, yet it was reserved for those freed from labour by the work of others. A post-labor society could, for the first time, offer that leisure to everyone. Whether it will is a political question, not a technical one.</p>
+      </Claim>
+
+      <h2 id="seven"><span class="meta">II.</span> The Trivium and the Quadrivium</h2>
+      <Claim kind="history">
+        <p>In the fifth century Martianus Capella fixed the canonical list of seven liberal arts in an allegory that medieval schools copied for centuries <Cite id="stahl-capella" />. Boethius used the word <em>quadrivium</em>, "four ways", for the mathematical arts of arithmetic, geometry, music and astronomy <Cite id="sep-boethius" />. The verbal arts of grammar, rhetoric and logic came to be called the <em>trivium</em>. In the medieval university they formed the arts course that prepared students for the higher faculties of theology, law and medicine <Cite id="rashdall-universities" />.</p>
+        <p>The list was never complete. Varro's earlier scheme had nine disciplines, including medicine and architecture <Cite id="stahl-capella" />. Hugh of St Victor, around 1120–1130, added seven mechanical arts, from agriculture and navigation to medicine and theatre <Cite id="hugh-didascalicon" />.</p>
+      </Claim>
+      <Claim kind="proposition">
+        <p>The genius of the scheme was not its list but its order: first the arts of language and reason that make all other learning possible, then the study of mathematical structure, then the great questions. We keep that order of dependence and abandon the idea that seven boxes can hold human knowledge.</p>
+      </Claim>
+
+      <h2 id="renaissance"><span class="meta">III.</span> Renaissance interdisciplinary knowledge</h2>
+      <Claim kind="history">
+        <p>Fifteenth-century humanists built a new curriculum, the <em>studia humanitatis</em>: grammar, rhetoric, poetry, history and moral philosophy, joined in schools such as Vittorino da Feltre's with physical exercise and the formation of character <Cite id="kallendorf-humanist" />. The nineteenth-century historian Jacob Burckhardt made the "universal man", the <em>uomo universale</em>, the emblem of the age, with Leon Battista Alberti as his example <Cite id="burckhardt-renaissance" />.</p>
+        <p>Leonardo da Vinci, who called himself a man without (Latin) letters, joined painting, anatomy, engineering and the study of water and flight through drawing and observation <Cite id="kemp-leonardo" />.</p>
+      </Claim>
+      <Claim kind="proposition">
+        <p>Leonardo is an illustration, not a template. What he shows is that curiosity crosses disciplinary borders when it is driven by questions rather than by credentials, and that the hand can be an instrument of thought. Most of his notebooks went unpublished; interdisciplinary genius without institutions to receive it changes little.</p>
+      </Claim>
+
+      <h2 id="industrial"><span class="meta">IV.</span> Industrial education and specialisation</h2>
+      <Claim kind="history">
+        <p>Mass schooling grew with the modern state and the industrial economy: Prussian school regulations from 1763 <Cite id="melton-prussia" />, compulsory attendance in Massachusetts from 1852 <Cite id="mass-1852" />, England's Elementary Education Act of 1870 <Cite id="uk-1870" />. Universities split into specialised disciplines and professional schools. In 1918 Franklin Bobbitt proposed deriving the curriculum from the activities of adult working and civic life, applying the methods of scientific management to schooling <Cite id="bobbitt-curriculum" />.</p>
+        <p>Others resisted. Newman defended knowledge as its own end <Cite id="newman-idea" />; Dewey rejected the split between liberal and vocational education as a residue of class division <Cite id="dewey-democracy" />.</p>
+      </Claim>
+      <Claim kind="proposition">
+        <p>It would be false to say that modern education became merely vocational. It produced mass literacy, the research university and enormous scientific progress. But its justification shifted. In public argument, education is defended above all by employability, credentials and economic competitiveness. That justification is about to be tested.</p>
+      </Claim>
+
+      <h2 id="acceleration"><span class="meta">V.</span> Artificial intelligence and cognitive acceleration</h2>
+      <Claim kind="evidence">
+        <p>METR, an independent research organisation, measures the length of software and research tasks, timed by skilled humans, that AI agents can complete half of the time. In its November 2026 update it estimates that this time horizon is doubling about every 3.6 months (95% confidence interval 2.1 to 4.9 months) <Cite id="metr-2026-q4" />. Models now often match or beat skilled humans on coding and optimisation tasks with clear feedback, but still show weaker judgment than experts where feedback is slow or ambiguous. A broader composite index shows no obvious general acceleration.</p>
+      </Claim>
+      <Claim kind="proposition">
+        <p>A task horizon is not general intelligence, and a benchmark is not a profession. But the direction is clear enough to plan for: work that consists of producing well-specified cognitive output is becoming automatable, and what remains distinctively valuable is judgment where feedback is poor, responsibility for outcomes and the ability to verify.</p>
+      </Claim>
+
+      <h2 id="decoupling"><span class="meta">VI.</span> The possible decoupling of labour and production</h2>
+      <Claim kind="scenario">
+        <p>This project adopts a working planning assumption: a 90% project-level confidence that advanced AI will substantially automate cognitive work and progressively challenge the necessity of human labour across much of the economy. This is our assumption for planning, not a probability any researcher has published, and the framework is built to remain useful if the transition is slower or uneven.</p>
+        <p>David Shapiro's post-labor economics names this decoupling of economic output from human labour and insists that post-labor does not mean post-scarcity: energy, land, materials and logistics stay constrained, and ownership of productive systems becomes decisive <Cite id="shapiro-what-ple,shapiro-enterprise" />.</p>
+      </Claim>
+      <Claim kind="evidence">
+        <p>Economists remain divided. Autor shows how automation has historically complemented labour <Cite id="autor-jobs" />; Acemoglu and Restrepo find that in recent US decades displacement has outpaced the creation of new tasks <Cite id="acemoglu-restrepo-tasks" />.</p>
+      </Claim>
+
+      <h2 id="power"><span class="meta">VII.</span> The problem of technological power</h2>
+      <Claim kind="proposition">
+        <p>Every previous expansion of human power, from fire to fission, raised the stakes of human judgment. AI is different in degree and perhaps in kind: it amplifies the capacity to act in every domain at once, including the domain of thought itself. Recent scholarship names this the power–wisdom gap: the central educational challenge is shifting from a scarcity of knowledge to an abundance of power <Cite id="maska-power-wisdom" />. Bainbridge's "ironies of automation" add a sharper warning: the more we automate, the more we depend on human supervisors whose skills automation erodes <Cite id="bainbridge-ironies" />.</p>
+      </Claim>
+
+      <h2 id="formation"><span class="meta">VIII.</span> The need for renewed human formation</h2>
+      <Claim kind="proposition">
+        <p>If education was justified by work, the end of work's necessity can be read in two ways: as the end of education's purpose, or as the return of its original one. We take the second view. Pieper called leisure the basis of culture <Cite id="pieper-leisure" />; Arendt warned of a society of labourers about to be freed from labour, which no longer knows the higher activities for whose sake the freedom would be worth winning <Cite id="arendt-condition" />.</p>
+      </Claim>
+      <Claim kind="evidence">
+        <p>The warning is not only philosophical. When mass unemployment came to the Austrian village of Marienthal in the 1930s, researchers found not revolt but resignation and the collapse of daily structure <Cite id="jahoda-marienthal" />. Freedom from work without income, purpose or community is not liberation.</p>
+      </Claim>
+
+      <h2 id="proposal"><span class="meta">IX.</span> A new knowledge architecture</h2>
+      <Claim kind="proposition">
+        <p>We therefore propose an expandable architecture of human knowledge and development:</p>
+        <ul>
+          <li><strong>Ten domains</strong> of knowledge, each defined by a fundamental question, from LOGOS (meaning) to EPISTEME (knowing), each with a traceable ancestor in the historical curriculum. <a href="/domains/">The domains</a></li>
+          <li><strong>Cross-domain fields</strong> such as engineering, medicine and education that span several domains rather than forming one. <a href="/framework/#fields">The fields</a></li>
+          <li><strong>Ten transversal capabilities</strong>, from independent judgment to lifelong learning, with AI fluency running through all of them. <a href="/capabilities/">The capabilities</a></li>
+          <li><strong>One principle</strong>: the growth of technological power must be matched by the growth of human wisdom and institutional capacity. <a href="/power-wisdom-gap/">The power–wisdom gap</a></li>
+        </ul>
+        <p>It is not a new list of school subjects. It is a map of what human beings can understand, create and become, and an invitation to argue about it. The number ten is not a dogma.</p>
+      </Claim>
+      <p class="closing">The next intellectual project must integrate everything humanity has learned, built, discovered and created, and ask what we should become next.</p>
+    </article>
+    <aside>
+      <nav class="aside toc-side" aria-label="Movements of the manifesto">
+        <p class="meta">Nine movements</p>
+        <ol class="numbered">
+          {parts.map(([id, t]) => <li><a href={`#${id}`}>{t}</a></li>)}
+        </ol>
+      </nav>
+    </aside>
+  </div>
+</Base>
+<style>
+  .toc-side { position: sticky; top: 5.5rem; }
+  .toc-side .numbered > li { margin-bottom: 0.55rem; font-size: 0.92rem; }
+  h2 .meta { display: block; font-size: 0.75rem; margin-bottom: 0.4rem; color: var(--gold-ink); }
+  .closing { font-family: var(--serif-display); font-size: clamp(1.4rem, 2.5vw, 1.9rem); line-height: 1.3; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--rule); }
+  @media (max-width: 59.99rem) { .toc-side { position: static; } }
+</style>

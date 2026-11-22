@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://human-knowledge-project.technoir.cloud/sitemap.xml

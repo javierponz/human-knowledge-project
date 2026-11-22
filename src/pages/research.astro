@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Claim from '../components/Claim.astro';
+import Cite from '../components/Cite.astro';
+import { SOURCES, TYPES } from '../data/sources.mjs';
+import { KINDS } from '../data/claims.mjs';
+const counts = Object.entries(TYPES).map(([k, label]) => [label, SOURCES.filter((s) => s.type === k).length]).filter(([, n]) => n);
+---
+<Base title="Research & Bibliography" description="How The Human Knowledge Project handles evidence: four claim categories, primary sources versus commentary, our planning assumption, and what we could not verify.">
+  <PageHead kicker="Section 10 · Research & Bibliography" title="How we know what we claim" lede="Every substantive statement on this site belongs to one of four categories, and every reference resolves to a bibliography entry with its findings and its limitations." />
+  <div class="wrap cols">
+    <article class="prose">
+      <h2>Four categories of claim</h2>
+      <p>Each passage carries a coloured rule and a label:</p>
+      <Claim kind="history"><p><strong>{KINDS.history}.</strong> Supported by reliable historical sources: primary texts in scholarly translation, or established historical scholarship. Example: Boethius named the mathematical arts the quadrivium <Cite id="sep-boethius" />.</p></Claim>
+      <Claim kind="evidence"><p><strong>{KINDS.evidence}.</strong> Supported by documented research, measurement or observation, with the study's own caveats. Example: METR's estimated 3.61-month doubling time for AI time horizons, with its confidence interval <Cite id="metr-2026-q4" />.</p></Claim>
+      <Claim kind="proposition"><p><strong>{KINDS.proposition}.</strong> A conceptual or normative argument. It can be well or badly reasoned, but not proved by data. Example: that education should aim at flourishing rather than employability.</p></Claim>
+      <Claim kind="scenario"><p><strong>{KINDS.scenario}.</strong> A conditional projection that states its assumptions. Example: the three planning horizons, and Shapiro's post-labor framework <Cite id="shapiro-what-ple" />.</p></Claim>
+
+      <h2>Primary research and commentary</h2>
+      <p>The bibliography separates peer-reviewed research, primary research from institutes (such as METR, which publishes outside journals), classical and historical texts, scholarly books and reference works, intergovernmental reports, and <strong>commentary</strong>. Commentary, including David Shapiro's essays, is used for frameworks and scenarios, never as evidence for a measured fact.</p>
+
+      <h2>The working assumption</h2>
+      <Claim kind="scenario">
+        <p>For planning, the project adopts a 90% project-level confidence that advanced AI will substantially automate cognitive work and progressively challenge the necessity of human labour across much of the economy. This is an editorial planning assumption. It is not an empirical probability, not a forecast of a technological singularity, and it is not attributed to METR, Shapiro or any researcher. The framework is designed to remain valuable if the assumption proves wrong or the timing is slower.</p>
+      </Claim>
+
+      <h2>How sources were checked</h2>
+      <ul>
+        <li>Each bibliography URL is checked online with <code>npm run verify</code>, which reports HTTP status and page title. Publishers that block automated clients were checked against Crossref metadata (for DOIs) or by catalogue record.</li>
+        <li>The METR update and all five Shapiro essays were read directly from their publishers on 22 November 2026.</li>
+        <li>The Power–Wisdom Gap paper's full text was blocked to automated access; we used its Crossref-registered title, authors, date and abstract, and say so where we discuss it.</li>
+        <li>Quotations are kept under fifteen words; summaries are our own wording.</li>
+        <li>The build fails if any page cites a source that is not in the bibliography.</li>
+      </ul>
+
+      <h2>Known limitations of this project</h2>
+      <ul>
+        <li>The framework's structure (ten domains, ten capabilities) is a reasoned proposal, not an empirically validated taxonomy.</li>
+        <li>Coverage of non-Western traditions relies mainly on reference works; specialist review is needed.</li>
+        <li>AI capability evidence changes monthly. The METR figures here are as of 20 November 2026.</li>
+        <li>The brief proposed several sources we could not use as written: see <a href="/open-questions/">open questions</a>.</li>
+      </ul>
+      <p>The full research document, taxonomy rationale and decision log are in the <a href="https://github.com/ponzgpt/human-knowledge-project/blob/main/research/RESEARCH.md">project repository</a>.</p>
+    </article>
+    <aside>
+      <section class="aside note-box">
+        <h2>Bibliography</h2>
+        <p>{SOURCES.length} sources, each with findings and limitations.</p>
+        <ul style="padding-left:1.2rem">{counts.map(([l, n]) => <li>{l}: {n}</li>)}</ul>
+        <p><a class="btn btn-primary" href="/bibliography/">Open the bibliography</a></p>
+      </section>
+    </aside>
+  </div>
+</Base>

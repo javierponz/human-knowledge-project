@@ -1,0 +1,311 @@
+---
+// The knowledge constellation. Rendered as static SVG (readable without JS); the script adds four lenses and a
+// detail panel. Every mark means something: ring position = family and kinship, chords = named shared
+// disciplines, outer labels = the historical art a domain inherits, highlights = capabilities or fields.
+import { DOMAINS, FAMILIES, LINKS, LINEAGE, CAPABILITIES, FIELDS, AI_FLUENCY, family, linksOf, capabilitiesOf, fieldsOf, lineage as lin } from '../data/framework.mjs';
+import { C, R_DOMAIN, polar, domainAngles, linkPath, lineagePlacement, lineagePath, SIZE } from '../lib/geometry.mjs';
+
+const { compact = false, id: rootId = 'constellation' } = Astro.props;
+const angles = domainAngles();
+const place = lineagePlacement();
+const step = 360 / DOMAINS.length;
+
+// Family arcs drawn just outside the domain ring.
+const arc = (fromDeg, toDeg, r) => {
+  const a = polar(fromDeg, r);
+  const b = polar(toDeg, r);
+  const large = (toDeg - fromDeg + 360) % 360 > 180 ? 1 : 0;
+  return `M${a.x} ${a.y} A${r} ${r} 0 ${large} 1 ${b.x} ${b.y}`;
+};
+const familyArcs = FAMILIES.map((f) => {
+  const idx = DOMAINS.map((d, i) => (d.family === f.id ? i : -1)).filter((i) => i >= 0);
+  // contiguous on the ring (possibly wrapping): find the start index whose predecessor is another family
+  const start = idx.find((i) => DOMAINS[(i - 1 + DOMAINS.length) % DOMAINS.length].family !== f.id);
+  const from = start * step - step / 2 + 3;
+  const to = (start + idx.length - 1) * step + step / 2 - 3;
+  const mid = (from + to) / 2;
+  return { ...f, d: arc(from, to, R_DOMAIN + 74), label: polar(mid, R_DOMAIN + 92), mid };
+});
+
+const data = {
+  domains: DOMAINS.map((d) => ({
+    id: d.id, numeral: d.numeral, name: d.name, title: d.title, question: d.question, summary: d.summary,
+    family: family(d.family).name, heritage: family(d.family).heritage,
+    lineage: d.lineage.map((l) => lin(l).name),
+    links: linksOf(d.id).map((l) => ({ other: l.other, shared: l.shared })),
+    capabilities: capabilitiesOf(d.id).map((c) => c.name),
+    fields: fieldsOf(d.id).map((f) => f.name),
+  })),
+  lineage: LINEAGE.map((l) => ({ ...l, domains: DOMAINS.filter((d) => d.lineage.includes(l.id)).map((d) => d.id) })),
+  capabilities: [...CAPABILITIES.map((c) => ({ id: c.id, name: c.name, text: c.definition, domains: c.domains })), { id: 'ai-fluency', name: AI_FLUENCY.name, text: AI_FLUENCY.definition, domains: AI_FLUENCY.domains }],
+  fields: FIELDS.map((f) => ({ id: f.id, name: f.name, text: f.note, domains: f.domains })),
+};
+const famColor = Object.fromEntries(FAMILIES.map((f) => [f.id, f.color]));
+---
+<figure class:list={['constellation', { compact }]} id={rootId} data-lens="relations">
+  <div class="lenses" role="group" aria-label="Choose a lens on the knowledge architecture" hidden>
+    <button type="button" data-lens="relations" aria-pressed="true">Relationships</button>
+    <button type="button" data-lens="lineage" aria-pressed="false">Historical lineage</button>
+    <button type="button" data-lens="capabilities" aria-pressed="false">Capabilities</button>
+    <button type="button" data-lens="fields" aria-pressed="false">Cross-domain fields</button>
+  </div>
+  <div class="stage">
+    <svg viewBox={`-40 -40 ${SIZE + 80} ${SIZE + 80}`} role="group" aria-labelledby={`${rootId}-title`} class="map">
+      <title id={`${rootId}-title`}>Map of the ten domains of human knowledge, their shared disciplines and their historical lineage</title>
+      <defs>
+        <pattern id={`${rootId}-grid`} width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0 H0 V40" fill="none" stroke="var(--rule)" stroke-width="0.6" /></pattern>
+      </defs>
+      <!-- construction lines: the plate -->
+      <g class="construction" aria-hidden="true">
+        <circle cx={C} cy={C} r={R_DOMAIN} />
+        <circle cx={C} cy={C} r={R_DOMAIN - 46} stroke-dasharray="2 6" />
+        <circle cx={C} cy={C} r={R_DOMAIN + 120} stroke-dasharray="1 7" />
+        {DOMAINS.map((d) => { const p = polar(angles[d.id], R_DOMAIN + 120); return <line x1={C} y1={C} x2={p.x} y2={p.y} />; })}
+        <circle cx={C} cy={C} r="5" class="centre" />
+      </g>
+      <g class="families" aria-hidden="true">
+        {familyArcs.map((f) => (
+          <g>
+            <path d={f.d} style={`stroke:${f.color}`} />
+            <text x={f.label.x} y={f.label.y} text-anchor="middle" dominant-baseline="middle" transform={`rotate(${f.mid > 90 && f.mid < 270 ? f.mid + 180 : f.mid} ${f.label.x} ${f.label.y})`} style={`fill:${f.color}`}>{f.name.toUpperCase()}</text>
+          </g>
+        ))}
+      </g>
+      <g class="links" aria-hidden="true">
+        {LINKS.map((l) => <path d={linkPath(l.a, l.b, angles)} data-a={l.a} data-b={l.b} />)}
+      </g>
+      <g class="lineage" aria-hidden="true">
+        {LINEAGE.map((l) => (
+          <g data-lineage={l.id}>
+            {DOMAINS.filter((d) => d.lineage.includes(l.id)).map((d) => <path d={lineagePath(l.id, d.id, place, angles)} data-d={d.id} />)}
+            <circle cx={place[l.id].x} cy={place[l.id].y} r="4" />
+            <text x={place[l.id].x} y={place[l.id].y + (place[l.id].y < C ? -14 : 24)} text-anchor="middle">{l.name}</text>
+          </g>
+        ))}
+      </g>
+      <g class="nodes">
+        {DOMAINS.map((d) => {
+          const p = polar(angles[d.id], R_DOMAIN);
+          return (
+            <g class="node" data-id={d.id} transform={`translate(${p.x} ${p.y})`} tabindex="-1" role="button" aria-label={`${d.numeral}. ${d.name}: ${d.title}`} style={`--fam:${famColor[d.family]}`}>
+              <circle r="46" class="disc" />
+              <circle r="54" class="halo" />
+              <text class="num" y="-12" text-anchor="middle">{d.numeral}</text>
+              <text class="name" y="16" text-anchor="middle">{d.name}</text>
+            </g>
+          );
+        })}
+      </g>
+      <text x={C} y={C + 28} text-anchor="middle" class="centre-label" aria-hidden="true">HUMAN</text>
+      <text x={C} y={C + 46} text-anchor="middle" class="centre-label" aria-hidden="true">FORMATION</text>
+    </svg>
+  </div>
+  <figcaption class="panel" aria-live="polite">
+    <div class="panel-body" data-default>
+      <p class="meta">Plate I · The Knowledge Architecture</p>
+      <h3>Ten domains, one ring</h3>
+      <p>Neighbours on the ring share the most. Curved chords join domains that share named disciplines; the coloured arcs group them into four families inherited from the historical curriculum.</p>
+      <p class="hint">Select a domain, or use the lenses above, to explore. Keyboard: Tab to the map, then arrow keys.</p>
+    </div>
+    <div class="chips" hidden></div>
+  </figcaption>
+  <script type="application/json" class="data" set:html={JSON.stringify(data)} />
+</figure>
+
+<style>
+  .constellation { margin: 0; display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); align-items: start; }
+  @media (min-width: 64rem) { .constellation:not(.compact) { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } .constellation:not(.compact) .lenses { grid-column: 1 / -1; } }
+  .lenses { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .lenses button { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.55rem 0.8rem; border: 1px solid var(--rule-strong); background: var(--paper); color: var(--ink); cursor: pointer; border-radius: 2px; }
+  .lenses button[aria-pressed='true'] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .lenses button:hover { border-color: var(--ink); }
+  .stage { background: var(--paper); border: 1px solid var(--rule); background-image: radial-gradient(circle at 50% 50%, var(--paper-lit) 0, var(--paper) 70%); }
+  .map { display: block; width: 100%; height: auto; }
+  .construction circle, .construction line { fill: none; stroke: var(--rule); stroke-width: 1; }
+  .construction .centre { fill: var(--gold); stroke: none; }
+  .centre-label { font-family: var(--mono); font-size: 13px; letter-spacing: 0.3em; fill: var(--muted); }
+  .families path { fill: none; stroke-width: 3; }
+  .families text { font-family: var(--mono); font-size: 18px; letter-spacing: 0.22em; }
+  .links path { fill: none; stroke: var(--ink-soft); stroke-opacity: 0.32; stroke-width: 1.3; transition: stroke-opacity 0.2s, stroke 0.2s, stroke-width 0.2s; }
+  .lineage { opacity: 0; transition: opacity 0.25s; }
+  .lineage path { fill: none; stroke: var(--gold); stroke-width: 1.4; stroke-dasharray: 4 4; }
+  .lineage circle { fill: var(--gold); }
+  .lineage text { font-family: var(--serif-display); font-style: italic; font-size: 25px; fill: var(--gold-ink); }
+  .node { cursor: pointer; outline: none; }
+  .node .disc { fill: var(--paper); stroke: var(--fam); stroke-width: 2.2; transition: fill 0.2s; }
+  .node .halo { fill: none; stroke: var(--fam); stroke-width: 1; stroke-dasharray: 2 4; opacity: 0; }
+  .node .num { font-family: var(--mono); font-size: 16px; fill: var(--fam); letter-spacing: 0.1em; }
+  .node .name { font-family: var(--serif-display); font-size: 22px; font-weight: 600; fill: var(--ink); letter-spacing: 0.02em; paint-order: stroke; stroke: var(--paper); stroke-width: 5px; stroke-linejoin: round; }
+  .node:hover .halo, .node:focus-visible .halo, .node.selected .halo { opacity: 1; }
+  .node:focus-visible .disc { stroke-width: 4; }
+  .node.selected .disc, .node.lit .disc { fill: color-mix(in srgb, var(--fam) 22%, var(--paper)); stroke-width: 3.5; }
+  .node.selected .name, .node.lit .name { stroke: color-mix(in srgb, var(--fam) 22%, var(--paper)); }
+  .node.dim { opacity: 0.3; }
+  /* Lens: lineage */
+  .constellation[data-lens='lineage'] .lineage { opacity: 1; }
+  .constellation[data-lens='lineage'] .links path { stroke-opacity: 0.08; }
+  .lineage g.dim { opacity: 0.2; }
+  /* Selection */
+  .links path.on { stroke: var(--burgundy); stroke-opacity: 0.95; stroke-width: 2.6; }
+  .links.focus path:not(.on) { stroke-opacity: 0.07; }
+  .constellation[data-lens='capabilities'] .links path, .constellation[data-lens='fields'] .links path { stroke-opacity: 0.08; }
+  .panel { background: var(--paper); border: 1px solid var(--rule); padding: 1.5rem; font-family: var(--sans); font-size: 0.95rem; min-height: 12rem; }
+  .panel :global(h3) { margin: 0.2rem 0 0.6rem; font-size: 1.5rem; }
+  .panel :global(p) { margin: 0 0 0.75rem; color: var(--ink-soft); }
+  .panel :global(.q) { font-family: var(--serif); font-style: italic; font-size: 1.1rem; color: var(--ink); }
+  .panel :global(dl) { margin: 0.75rem 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
+  .panel :global(dt) { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 0.6rem; }
+  .panel :global(dd) { margin: 0; }
+  .panel :global(ul.shared) { list-style: none; padding: 0; margin: 0; }
+  .panel :global(ul.shared li) { padding: 0.15rem 0; }
+  .panel :global(button.link) { font: inherit; background: none; border: 0; padding: 0; color: var(--blue); text-decoration: underline; cursor: pointer; }
+  .hint { font-size: 0.85rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 1rem; border-top: 1px solid var(--rule); padding-top: 1rem; }
+  .chips :global(button) { font-family: var(--sans); font-size: 0.82rem; padding: 0.35rem 0.7rem; border: 1px solid var(--rule-strong); background: var(--ivory); border-radius: 999px; cursor: pointer; color: var(--ink); }
+  .chips :global(button[aria-pressed='true']) { background: var(--burgundy); color: var(--paper); border-color: var(--burgundy); }
+  @media (prefers-reduced-motion: reduce) { .links path, .lineage, .node .disc { transition: none; } }
+</style>
+
+<script>
+  type Dom = { id: string; numeral: string; name: string; title: string; question: string; summary: string; family: string; heritage: string; lineage: string[]; links: { other: string; shared: string }[]; capabilities: string[]; fields: string[] };
+  type Item = { id: string; name: string; text: string; domains: string[] };
+  type Lin = { id: string; name: string; group: string; note: string; domains: string[] };
+
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+  for (const root of document.querySelectorAll<HTMLElement>('.constellation')) {
+    const data = JSON.parse(root.querySelector('script.data')!.textContent!) as { domains: Dom[]; lineage: Lin[]; capabilities: Item[]; fields: Item[] };
+    const byId = Object.fromEntries(data.domains.map((d) => [d.id, d]));
+    const nodes = [...root.querySelectorAll<SVGGElement>('.node')];
+    const links = [...root.querySelectorAll<SVGPathElement>('.links path')];
+    const linksG = root.querySelector('.links')!;
+    const lineageGroups = [...root.querySelectorAll<SVGGElement>('.lineage > g')];
+    const body = root.querySelector<HTMLElement>('.panel-body')!;
+    const defaultHTML = body.innerHTML;
+    const chips = root.querySelector<HTMLElement>('.chips')!;
+    const lensButtons = [...root.querySelectorAll<HTMLButtonElement>('.lenses button')];
+    root.querySelector<HTMLElement>('.lenses')!.hidden = false;
+
+    let lens = 'relations';
+    let selected: string | null = null;
+    let item: string | null = null;
+
+    // Roving tabindex: one tab stop for the whole ring, arrows move around it.
+    nodes.forEach((n, i) => n.setAttribute('tabindex', i === 0 ? '0' : '-1'));
+
+    const reset = () => {
+      nodes.forEach((n) => n.classList.remove('selected', 'lit', 'dim'));
+      links.forEach((l) => l.classList.remove('on'));
+      linksG.classList.remove('focus');
+      lineageGroups.forEach((g) => g.classList.remove('dim'));
+    };
+
+    const showDomain = (id: string) => {
+      const d = byId[id];
+      reset();
+      selected = id;
+      nodes.forEach((n) => {
+        const nid = n.dataset.id!;
+        n.classList.toggle('selected', nid === id);
+        n.setAttribute('aria-pressed', String(nid === id));
+        if (lens === 'relations') n.classList.toggle('dim', nid !== id && !d.links.some((l) => l.other === nid));
+      });
+      if (lens === 'relations') {
+        linksG.classList.add('focus');
+        links.forEach((l) => l.classList.toggle('on', l.dataset.a === id || l.dataset.b === id));
+      }
+      if (lens === 'lineage') lineageGroups.forEach((g) => g.classList.toggle('dim', !data.lineage.find((l) => l.id === g.dataset.lineage)!.domains.includes(id)));
+      const linkList = d.links.map((l) => `<li><button type="button" class="link" data-go="${l.other}">${esc(byId[l.other].name)}</button>: ${esc(l.shared)}</li>`).join('');
+      body.innerHTML = `
+        <p class="meta">Domain ${d.numeral} · ${esc(d.family)}</p>
+        <h3>${esc(d.name)}</h3>
+        <p><strong>${esc(d.title)}</strong></p>
+        <p class="q">${esc(d.question)}</p>
+        <dl>
+          ${lens === 'lineage' ? `<dt>Historical lineage</dt><dd>${esc(d.lineage.join(' · '))}</dd><dt>Family</dt><dd>${esc(d.family)}: ${esc(d.heritage.toLowerCase())}</dd>` : ''}
+          ${lens !== 'lineage' ? `<dt>Shared with</dt><dd><ul class="shared">${linkList}</ul></dd>` : ''}
+          <dt>Capabilities cultivated most directly</dt><dd>${esc(d.capabilities.join(', '))}</dd>
+          ${d.fields.length ? `<dt>Part of the fields</dt><dd>${esc(d.fields.join(', '))}</dd>` : ''}
+        </dl>
+        <p><a href="/domains/${d.id}/">Explore ${esc(d.name)} →</a></p>`;
+      body.querySelectorAll<HTMLButtonElement>('[data-go]').forEach((b) => b.addEventListener('click', () => { showDomain(b.dataset.go!); focusNode(b.dataset.go!); }));
+    };
+
+    const showItem = (kind: 'capabilities' | 'fields', id: string) => {
+      const it = data[kind].find((x) => x.id === id)!;
+      reset();
+      item = id;
+      selected = null;
+      nodes.forEach((n) => {
+        const on = it.domains.includes(n.dataset.id!);
+        n.classList.toggle('lit', on);
+        n.classList.toggle('dim', !on);
+      });
+      chips.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
+      const names = it.domains.map((d) => byId[d].name).join(' · ');
+      body.innerHTML = `
+        <p class="meta">${kind === 'capabilities' ? 'Capability' : 'Cross-domain field'}</p>
+        <h3>${esc(it.name)}</h3>
+        <p>${esc(it.text)}</p>
+        <dl><dt>${kind === 'capabilities' ? 'Cultivated most directly in' : 'Spans'}</dt><dd>${esc(names)}</dd></dl>
+        <p><a href="${kind === 'capabilities' ? '/capabilities/#' + it.id : '/framework/#fields'}">${kind === 'capabilities' ? 'Read about this capability' : 'Why fields are not domains'} →</a></p>`;
+    };
+
+    const setLens = (next: string) => {
+      lens = next;
+      root.dataset.lens = next;
+      lensButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lens === next)));
+      reset();
+      item = null;
+      chips.innerHTML = '';
+      chips.hidden = !(next === 'capabilities' || next === 'fields');
+      if (next === 'capabilities' || next === 'fields') {
+        chips.setAttribute('role', 'group');
+        chips.setAttribute('aria-label', next === 'capabilities' ? 'Choose a capability' : 'Choose a field');
+        for (const it of data[next]) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.dataset.id = it.id;
+          b.textContent = it.name;
+          b.setAttribute('aria-pressed', 'false');
+          b.addEventListener('click', () => showItem(next, it.id));
+          chips.append(b);
+        }
+        showItem(next, data[next][0].id);
+      } else if (selected) {
+        showDomain(selected);
+      } else {
+        body.innerHTML = next === 'lineage'
+          ? `<p class="meta">Lens · Historical lineage</p><h3>Where each domain comes from</h3><p>The gold labels are the seven liberal arts (Trivium and Quadrivium), the philosophies and higher faculties of the medieval university (medicine, law, theology), Hugh of St Victor's mechanical arts and humanist poetry. Dashed lines show what each became.</p><p>Every domain has an ancestor; none is a copy. Select a domain to see its lineage.</p>`
+          : defaultHTML;
+      }
+    };
+
+    const focusNode = (id: string) => {
+      nodes.forEach((n) => n.setAttribute('tabindex', n.dataset.id === id ? '0' : '-1'));
+      nodes.find((n) => n.dataset.id === id)?.focus({ preventScroll: true });
+    };
+
+    nodes.forEach((n, i) => {
+      const activate = () => {
+        if (lens === 'capabilities' || lens === 'fields') setLens('relations');
+        showDomain(n.dataset.id!);
+      };
+      n.addEventListener('click', () => { activate(); focusNode(n.dataset.id!); });
+      n.addEventListener('keydown', (e) => {
+        const k = e.key;
+        if (k === 'Enter' || k === ' ') { e.preventDefault(); activate(); }
+        else if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'ArrowLeft' || k === 'ArrowUp') {
+          e.preventDefault();
+          const j = (i + (k === 'ArrowRight' || k === 'ArrowDown' ? 1 : -1) + nodes.length) % nodes.length;
+          focusNode(nodes[j].dataset.id!);
+          if (lens !== 'capabilities' && lens !== 'fields') showDomain(nodes[j].dataset.id!);
+        } else if (k === 'Escape') { reset(); selected = null; setLens(lens); }
+      });
+    });
+    lensButtons.forEach((b) => b.addEventListener('click', () => setLens(b.dataset.lens!)));
+
+    const start = new URLSearchParams(location.search).get('domain');
+    if (start && byId[start]) showDomain(start);
+  }
+</script>
